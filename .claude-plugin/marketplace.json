@@ -1,0 +1,14 @@
+{
+  "name": "ranktiva",
+  "description": "The Ranktiva SEO Playbook: the ready-made SEO, GEO & AEO automation framework for Claude.",
+  "owner": {
+    "name": "Ranktiva by Izzy Seri",
+    "email": "support@ranktiva.com"
+  },
+  "plugins": [
+    {
+      "name": "ranktiva-seo-playbook",
+      "source": "./"
+    }
+  ]
+}

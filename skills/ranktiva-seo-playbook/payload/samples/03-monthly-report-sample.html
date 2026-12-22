@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO Report, Brightside Dental, October 2026 (sample)</title>
+<meta name="robots" content="noindex">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&family=DM+Mono:wght@400;500&display=swap');
+:root {
+  --brand:#1D4ED8; --accent:#14B8A6; --green:#00a878; --red:#e8304a; --amber:#f5a623; --navy:#0a1628;
+  --ink:#1a2640; --bg:#f7f9fc; --muted:#5b6b88; --line:#e3e8f1;
+  --brand-light:rgba(29,78,216,0.09);
+  --f-body:Inter, Arial, Helvetica, sans-serif;
+  --f-head:'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
+  --f-mono:'DM Mono', 'Courier New', monospace;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--f-body); background:var(--bg); color:var(--ink); line-height:1.6; font-size:15px; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+h1, h2, h3, .hd { font-family:var(--f-head); }
+.mono { font-family:var(--f-mono); }
+#progress { position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg,var(--brand),var(--accent)); z-index:100; }
+.sample-bar { background:#fff7e0; color:#6b4a00; text-align:center; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.04em; padding:9px 14px; border-bottom:1px solid #f1dc9c; }
+/* cover */
+.cover { position:relative; min-height:calc(100vh - 38px); background:var(--navy); color:#fff; overflow:hidden; display:flex; flex-direction:column; padding:34px clamp(20px,5vw,64px) 0; }
+.cover:before { content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px); background-size:48px 48px; mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%); -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 80%); }
+.cover:after { content:""; position:absolute; inset:0; background:radial-gradient(600px 400px at 85% 15%,rgba(20,184,166,0.28),transparent 70%),radial-gradient(700px 500px at 5% 90%,rgba(29,78,216,0.45),transparent 70%); pointer-events:none; }
+.cover > * { position:relative; z-index:1; }
+.ctop { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.agency { display:flex; align-items:center; gap:12px; font-family:var(--f-head); font-weight:800; font-size:1.15rem; color:#fff; }
+.agency img { height:44px; width:44px; display:block; border-radius:10px; flex:0 0 auto; }
+.badge { font-family:var(--f-mono); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; border:1px solid rgba(255,255,255,.35); border-radius:99px; padding:6px 14px; white-space:nowrap; }
+.cmain { flex:1; display:grid; grid-template-columns:1.25fr .75fr; gap:32px; align-items:center; padding:48px 0; }
+.kicker { font-family:var(--f-mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#9fb0cc; margin-bottom:18px; }
+.cover h1 { font-weight:800; font-size:clamp(3rem,7vw,5.5rem); line-height:1.02; letter-spacing:-.02em; overflow-wrap:anywhere; }
+.cdomain { font-family:var(--f-mono); font-size:1.05rem; margin-top:18px; color:#ffffff; overflow-wrap:anywhere; }
+.cniche { margin-top:6px; color:rgba(255,255,255,.72); }
+.cperiod { margin-top:22px; display:inline-block; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; background:rgba(255,255,255,.1); border-radius:99px; padding:6px 14px; }
+.cgauge { text-align:center; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:20px; padding:22px 20px; }
+.cgauge .gauge { width:100%; max-width:300px; height:auto; }
+.cgauge .st { font-family:var(--f-mono); font-size:.72rem; letter-spacing:.12em; color:#7fe0bf; margin-top:2px; }
+.cgauge p { font-size:.85rem; color:rgba(255,255,255,.78); margin-top:10px; text-align:left; }
+.gx { font-family:var(--f-mono); font-size:9px; fill:#9fb0cc; text-anchor:middle; }
+.cover .needle { transform:rotate(-149deg); transition:transform 1.6s cubic-bezier(.2,.8,.2,1); }
+.cover.in .needle { transform:rotate(0); }
+.kband { display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid rgba(255,255,255,.14); margin:0 calc(-1*clamp(20px,5vw,64px)); background:rgba(5,12,24,.55); }
+.kt { padding:22px clamp(14px,2vw,28px); border-right:1px solid rgba(255,255,255,.1); }
+.kt:last-child { border-right:0; }
+.kt .l { font-family:var(--f-mono); font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:#9fb0cc; }
+.kt .v { font-family:var(--f-head); font-weight:800; font-size:clamp(1.5rem,2.6vw,2.2rem); margin:4px 0 6px; }
+.cover .dp.up { background:rgba(0,168,120,.2); color:#6fe8c4; }
+.cover .dp.flat { background:rgba(255,255,255,.12); color:#c8d3e6; }
+.cover .dp.down { background:rgba(232,48,74,.2); color:#ff9aab; }
+/* nav */
+.nav { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:6px; padding:0 clamp(12px,3vw,32px); }
+.nav .links { display:flex; gap:2px; overflow-x:auto; flex:1; scrollbar-width:none; }
+.nav .links::-webkit-scrollbar { display:none; }
+.nav a { font-family:var(--f-mono); font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-decoration:none; padding:16px 10px; white-space:nowrap; border-bottom:2px solid transparent; }
+.nav a:hover { color:var(--ink); }
+.nav a.active { color:var(--brand); border-bottom-color:var(--brand); font-weight:500; }
+.nav .nm { font-family:var(--f-head); font-weight:800; font-size:.8rem; color:var(--brand); white-space:nowrap; padding-left:12px; }
+main { max-width:1160px; margin:0 auto; padding:0 clamp(14px,3vw,32px) 40px; }
+/* strip */
+.strip { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin:28px 0 8px; }
+.nt { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; position:relative; overflow:hidden; box-shadow:0 1px 2px rgba(10,22,40,.04); }
+.nt:before { content:""; position:absolute; left:0; right:0; top:0; height:3px; background:var(--brand); }
+.nt:nth-child(even):before { background:var(--accent); }
+.nt .l { font-family:var(--f-mono); font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.nt .v { font-family:var(--f-head); font-weight:800; font-size:2rem; line-height:1.15; margin:6px 0 6px; }
+.nt .d { font-size:.74rem; color:var(--muted); }
+/* momentum card (no gauge, no action line) */
+.mom { background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px; margin:24px 0 8px; box-shadow:0 2px 12px rgba(10,22,40,.05); position:relative; overflow:hidden; }
+.mom:before { content:""; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg,var(--brand),var(--accent)); }
+.mom .sc { font-family:var(--f-head); font-weight:800; font-size:1.7rem; color:#007a58; margin-top:8px; }
+.mom .mr { display:grid; grid-template-columns:150px 1fr; gap:6px 14px; margin-top:12px; font-size:.9rem; }
+.mom .mr b { font-family:var(--f-mono); font-size:.68rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:500; }
+/* sections */
+.section { padding:44px 0 6px; opacity:0; transform:translateY(28px); transition:opacity .8s ease,transform .8s ease; scroll-margin-top:60px; }
+.section.in { opacity:1; transform:none; }
+.sh { display:flex; align-items:center; gap:14px; margin-bottom:20px; flex-wrap:wrap; }
+.eb { display:inline-block; font-family:var(--f-mono); font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; color:var(--brand); background:var(--brand-light); padding:5px 12px; border-radius:99px; font-weight:500; }
+.sh h2 { font-weight:800; font-size:clamp(1.5rem,2.6vw,2rem); letter-spacing:-.01em; }
+.rule { flex:1; height:1px; background:var(--line); min-width:40px; }
+.section p { margin:0 0 14px; max-width:78ch; }
+.section h3 { font-weight:700; font-size:1.05rem; margin:28px 0 12px; }
+.note { font-size:.85rem; color:var(--muted); background:#fff; border-left:3px solid var(--accent); padding:9px 14px; border-radius:0 8px 8px 0; }
+.section ul { margin:0 0 14px 20px; }
+.section li { margin-bottom:6px; }
+/* cards */
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:6px 0 18px; }
+.mc { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; position:relative; overflow:hidden; box-shadow:0 1px 2px rgba(10,22,40,.04); }
+.mc:before { content:""; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg,var(--brand),var(--accent)); }
+.mc .lab { font-family:var(--f-mono); font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.mc .val { font-family:var(--f-head); font-weight:800; font-size:2rem; line-height:1.2; margin:6px 0; }
+.mc .sub { font-size:.78rem; color:var(--muted); margin-top:6px; }
+.na { font-family:var(--f-body); font-weight:500; font-size:1.4rem; color:var(--muted); }
+.dp { display:inline-flex; align-items:center; font-family:var(--f-mono); font-size:.68rem; padding:3px 9px; border-radius:99px; white-space:nowrap; }
+.dp.up { background:rgba(0,168,120,.13); color:#007a58; }
+.dp.down { background:rgba(232,48,74,.12); color:#c41f38; }
+.dp.flat { background:#eceff5; color:#5b6b88; }
+/* tables */
+.tw { overflow-x:auto; margin:6px 0 20px; border:1px solid var(--line); border-radius:12px; background:#fff; box-shadow:0 1px 2px rgba(10,22,40,.04); }
+.tbl { width:100%; border-collapse:collapse; font-size:.88rem; }
+.tbl th { background:var(--brand); color:#fff; font-family:var(--f-mono); font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; font-weight:500; padding:11px 14px; text-align:left; }
+.tbl td { padding:10px 14px; border-top:1px solid var(--line); vertical-align:top; overflow-wrap:break-word; }
+.tbl tr:nth-child(even) td { background:#f9fbfd; }
+.tbl .r { text-align:right; }
+.tbl tr.hl td { background:rgba(29,78,216,0.09); font-weight:600; }
+.tbl.kpi td, .tbl.kpi th { padding:10px 10px; }
+/* charts */
+.cc { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px 10px; margin:6px 0 20px; box-shadow:0 1px 2px rgba(10,22,40,.04); }
+.ct { font-family:var(--f-mono); font-size:.64rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+.lg { margin-left:14px; text-transform:none; letter-spacing:0; }
+.lg i { display:inline-block; width:9px; height:9px; border-radius:3px; margin:0 4px 0 10px; }
+.chart { width:100%; height:auto; display:block; }
+.chart.wide { max-width:900px; }
+.g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.g2 { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.gl { stroke:#e3e8f1; stroke-width:1; }
+.ax { font-family:var(--f-mono); font-size:9px; fill:#5b6b88; text-anchor:middle; }
+.ax.e { text-anchor:end; }
+.ax.m { font-size:10px; }
+.lb { font-family:var(--f-body); font-size:11px; fill:#1a2640; text-anchor:end; }
+.pt { font-family:var(--f-mono); font-size:9px; font-weight:600; fill:#fff; text-anchor:middle; }
+.cn { stroke-width:1; stroke-dasharray:3,2; opacity:.5; }
+.ln { fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.dt { fill:#fff; stroke-width:2; }
+.draw { stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.6s ease; }
+.section.in .draw { stroke-dashoffset:0; }
+.fade { opacity:0; transition:opacity .7s ease .9s; }
+.section.in .fade { opacity:1; }
+.bar { transform-box:fill-box; transform-origin:left center; transform:scaleX(0); transition:transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.section.in .bar { transform:scaleX(1); }
+.barv { transform-box:fill-box; transform-origin:center bottom; transform:scaleY(0); transition:transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.section.in .barv { transform:scaleY(1); }
+.hbr { display:grid; grid-template-columns:minmax(110px,1.1fr) 2fr 44px; gap:10px; align-items:center; margin:9px 0; font-size:.84rem; }
+.hb { height:10px; background:#eef1f6; border-radius:99px; overflow:hidden; display:block; }
+.hb span { display:block; height:100%; border-radius:99px; width:0; transition:width 1.3s cubic-bezier(.2,.7,.2,1); }
+.section.in .hb span { width:var(--w); }
+.hv { font-family:var(--f-mono); font-size:.72rem; text-align:right; }
+/* milestones */
+.ms { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; margin:6px 0 18px; }
+.mcard { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; position:relative; overflow:hidden; transition:box-shadow .3s; }
+.mcard:hover { box-shadow:0 0 0 1px #f3d98b,0 8px 24px rgba(245,166,35,.18); }
+.mcard:hover:after { content:""; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,rgba(245,200,70,.18),transparent 65%); }
+.mcard .tr { font-size:1.5rem; }
+.mcard .kw { font-weight:600; margin:4px 0 2px; overflow-wrap:anywhere; }
+.mcard .mi { font-size:.8rem; color:var(--muted); }
+.pb { display:inline-block; margin-top:8px; background:rgba(0,168,120,.13); color:#007a58; font-family:var(--f-mono); font-size:.78rem; padding:3px 10px; border-radius:99px; font-weight:500; }
+.was { display:inline; font-size:.74rem; color:var(--muted); margin-left:8px; }
+/* work + priorities */
+.wl, .pl { display:grid; gap:10px; }
+.wi, .pi { display:flex; gap:14px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; transition:transform .25s; }
+.wi:hover, .pi:hover { transform:translateX(5px); }
+.ic { flex:0 0 40px; height:40px; border-radius:10px; background:var(--brand-light); display:flex; align-items:center; justify-content:center; font-size:1.2rem; }
+.wt { font-weight:600; }
+.wd { font-size:.86rem; color:var(--muted); margin-top:2px; }
+.wu { margin-top:6px; font-family:var(--f-mono); font-size:.68rem; color:var(--brand); overflow-wrap:anywhere; }
+.tag { background:var(--brand-light); border-radius:99px; padding:2px 9px; margin-right:6px; color:var(--brand); }
+.pn { font-family:var(--f-head); font-weight:800; font-size:1.9rem; color:var(--brand); line-height:1; flex:0 0 34px; text-align:center; padding-top:4px; }
+.pb2 { flex:1; min-width:0; }
+.own { margin-left:auto; align-self:center; font-family:var(--f-mono); font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:4px 11px; border-radius:99px; white-space:nowrap; }
+.own.system { background:var(--brand-light); color:var(--brand); }
+.own.agency { background:#e5f6f1; color:#007a58; }
+.own.client { background:#fdf1dc; color:#8a5a00; }
+/* footer */
+footer { background:var(--navy); color:#c8d3e6; padding:40px 0 34px; margin-top:40px; }
+footer .fi { max-width:1160px; margin:0 auto; padding:0 clamp(14px,3vw,32px); display:grid; gap:10px; font-size:.84rem; }
+footer .fa { font-family:var(--f-head); font-weight:800; font-size:1.15rem; color:#fff; }
+footer .fs { font-family:var(--f-mono); font-size:.7rem; letter-spacing:.04em; color:#f5d98a; border-top:1px solid rgba(255,255,255,.14); padding-top:14px; margin-top:6px; }
+@media (max-width:980px) {
+  .cmain { grid-template-columns:1fr; }
+  .strip { grid-template-columns:repeat(3,1fr); }
+  .g3, .g2 { grid-template-columns:1fr; }
+  .kband { grid-template-columns:repeat(2,1fr); }
+  .mom .mr { grid-template-columns:1fr; }
+}
+@media (max-width:560px) {
+  .strip { grid-template-columns:repeat(2,1fr); }
+  .cover { min-height:auto; }
+  .kt { border-bottom:1px solid rgba(255,255,255,.1); }
+  .nav .nm { display:none; }
+  .hbr { grid-template-columns:1fr 1.4fr 40px; }
+  .pi, .wi { flex-wrap:wrap; }
+  .own { margin-left:0; }
+  .tbl { font-size:.76rem; }
+  .tbl th, .tbl td { padding:8px 6px; }
+  .tbl th { font-size:9px; letter-spacing:.04em; }
+  .nt .v { font-size:1.6rem; }
+  .ctop { flex-wrap:wrap; }
+  .tbl { font-size:.7rem; }
+  .tbl th, .tbl td { padding:6px 4px; }
+  .tbl th { font-size:9px; letter-spacing:0; }
+  .tbl.kpi th, .tbl.kpi td { padding:6px 3px; }
+  .tbl .dp { font-size:11px; }
+  .tbl:has(th:nth-child(6)) th, .tbl:has(th:nth-child(6)) td { padding:6px 2px; }
+  .tbl:has(th:nth-child(6)) .dp { padding:3px 4px; }
+  .tbl:has(th:nth-child(6)) th.r:nth-child(3) { padding-left:8px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  * { transition:none !important; animation:none !important; }
+  .section { opacity:1; transform:none; }
+  .bar, .barv { transform:none; }
+  .draw { stroke-dashoffset:0; }
+  .fade { opacity:1; }
+  .hb span { width:var(--w); }
+  .needle { transform:none !important; }
+}
+@media print {
+  h3 { break-after:avoid; page-break-after:avoid; }
+  @page { margin:14mm; }
+  body { background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; overflow:visible; }
+  #progress, .nav { display:none !important; }
+  .section { opacity:1 !important; transform:none !important; break-inside:auto; }
+  .bar, .barv { transform:none !important; }
+  .draw { stroke-dashoffset:0 !important; }
+  .fade { opacity:1 !important; }
+  .hb span { width:var(--w) !important; }
+  .needle { transform:none !important; }
+  .cover { min-height:auto; height:auto; break-after:page; padding-bottom:0; }
+  .cmain { padding:28px 0; }
+  .tw { overflow:visible; }
+  .tbl { font-size:.74rem; }
+  .tbl th, .tbl td { padding:6px 6px; }
+  .tw, .cc, .mc, .wi, .pi, .mcard, .mom { break-inside:avoid; }
+  .sh { break-after:avoid; }
+  .sample-bar { border:1px solid #f1dc9c; }
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="sample-bar">Sample report. Fictional client, made-up data.</div>
+<header class="cover" id="top">
+<div class="ctop"><div class="agency"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkRlbW8gQWdlbmN5IGxvZ28iPjx0aXRsZT5EZW1vIEFnZW5jeSBsb2dvPC90aXRsZT48cmVjdCB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iI2ZmZmZmZiIvPjxwb2x5Z29uIHBvaW50cz0iNDgsMTQgODIsNDggNDgsODIgMTQsNDgiIGZpbGw9IiMxRDRFRDgiLz48cG9seWdvbiBwb2ludHM9IjQ4LDMyIDY0LDQ4IDQ4LDY0IDMyLDQ4IiBmaWxsPSIjMTRCOEE2Ii8+PC9zdmc+" alt="Demo Agency" width="44" height="44"><span>Demo Agency</span></div><div class="badge">Confidential</div></div>
+<div class="cmain">
+<div><div class="kicker">Monthly SEO performance report</div>
+<h1>Brightside Dental</h1>
+<div class="cdomain">brightsidedental.example</div>
+<div class="cniche">Family and cosmetic dentistry &middot; Austin, TX</div>
+<div class="cperiod">OCTOBER 2026 &middot; MONTH 6</div></div>
+<div class="cgauge"><svg viewBox="0 0 300 215" style="direction:ltr;unicode-bidi:embed" role="img" aria-label="Momentum gauge, needle in the green zone, on track" class="gauge"><title>Momentum gauge, on track</title><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8304a"/><stop offset=".5" stop-color="#f5a623"/><stop offset="1" stop-color="#00a878"/></linearGradient></defs><path d="M40,160 A110,110 0 0 1 260,160" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round"/><g class="needle" style="transform-origin:150px 160px"><line x1="150" y1="160" x2="222.4" y2="117.2" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><circle cx="150" cy="160" r="8" fill="#fff"/><text class="gx" x="40" y="184">ACT</text><text class="gx" x="150" y="38">WATCH</text><text class="gx" x="260" y="184">ON TRACK</text></svg><div class="st">MOMENTUM: ON TRACK</div><p>Keywords are moving up: 46 now rank in the top 10, up from 38 last month. Organic visits rose 12.7% on September, to 566. All four planned pieces of content went live and were checked on the site.</p></div>
+</div>
+<div class="kband"><div class="kt"><div class="l">Domain Rank</div><div class="v"><span data-count="21" data-dec="0" data-pre="" data-suf="">21</span></div><span class="dp up">&#9650; +2</span></div><div class="kt"><div class="l">Organic keywords</div><div class="v"><span data-count="214" data-dec="0" data-pre="" data-suf="">214</span></div><span class="dp up">&#9650; +18</span></div><div class="kt"><div class="l">Search clicks</div><div class="v"><span data-count="512" data-dec="0" data-pre="" data-suf="">512</span></div><span class="dp up">&#9650; +16.1%</span></div><div class="kt"><div class="l">Search impressions</div><div class="v"><span data-count="18940" data-dec="0" data-pre="" data-suf="">18,940</span></div><span class="dp up">&#9650; +16.1%</span></div><div class="kt"><div class="l">Average CTR</div><div class="v"><span data-count="2.7" data-dec="1" data-pre="" data-suf="%">2.7%</span></div><span class="dp flat">0.0 pp</span></div></div>
+</header>
+<nav class="nav" aria-label="Report sections"><div class="links"><a href="#s2">Summary</a><a href="#s3">Traffic</a><a href="#s4">Search</a><a href="#s5">Keywords</a><a href="#s6">Authority</a><a href="#s7">Local</a><a href="#s8">Index</a><a href="#s9">Competitors</a><a href="#s10">Work</a><a href="#s11">Priorities</a><a href="#s12">KPIs</a></div><div class="nm">Demo Agency</div></nav>
+<main>
+<div class="strip"><div class="nt"><div class="l">Top 3 keywords</div><div class="v"><span data-count="15" data-dec="0" data-pre="" data-suf="">15</span></div><div class="d">+3 vs September</div></div><div class="nt"><div class="l">Top 10 keywords</div><div class="v"><span data-count="46" data-dec="0" data-pre="" data-suf="">46</span></div><div class="d">+8 vs September</div></div><div class="nt"><div class="l">New backlinks this month</div><div class="v"><span data-count="11" data-dec="0" data-pre="" data-suf="">11</span></div><div class="d">From 7 new referring domains</div></div><div class="nt"><div class="l">Content pieces published</div><div class="v"><span data-count="4" data-dec="0" data-pre="" data-suf="">4</span></div><div class="d">2 pages and 2 guides</div></div><div class="nt"><div class="l">Google reviews</div><div class="v"><span data-count="87" data-dec="0" data-pre="" data-suf="">87</span></div><div class="d">+6 this month</div></div><div class="nt"><div class="l">Average ranking</div><div class="v"><span data-count="14.2" data-dec="1" data-pre="" data-suf="">14.2</span></div><div class="d">0.9 places better</div></div></div>
+<div class="mom"><div class="eb">Momentum score</div><div class="sc">ON TRACK</div><div class="mr"><b>Keywords</b><span>UP. 46 keywords now rank in the top 10, up from 38 last month.</span><b>Traffic</b><span>UP. Organic visits rose 12.7% on September, to 566.</span><b>Content delivery</b><span>FULL. All four planned pieces went live and were checked on the site.</span></div></div>
+<section class="section" id="s2"><div class="sh"><span class="eb">02 / Summary</span><h2>Executive Summary</h2><span class="rule"></span></div><p>Organic visits to the website reached 566 in October, up 12.7% on September and 56.8% on October last year. The best keyword result was cosmetic dentist south austin, which moved from position 8 to position 5, and the site now has 46 keywords in the top 10, up from 38 last month. This month we published two new service pages and two blog guides, added question markup to three service pages and replied to six new Google reviews. Next month we will focus on an Invisalign comparison page, faster mobile loading on the homepage and winning back the emergency dentist ranking that slipped two places.</p></section>
+<section class="section" id="s3"><div class="sh"><span class="eb">03 / Traffic</span><h2>Organic Traffic</h2><span class="rule"></span></div><p>Organic search brought 566 visits (sessions) to the website in October, 64 more than September and about 57% more than a year ago. Visitors also stayed longer: the average engaged visit lasted 1 minute 24 seconds, up from 1 minute 15 seconds. Organic search now makes up 57.4% of all visits, up from 55.7% last month. The one soft month in the six month run was August (418 visits, down 3.0%), which fully recovered in September.</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Metric</th><th class="r">October 2026</th><th class="r">September 2026</th><th class="r">Change vs Sep</th><th class="r">October 2025</th><th class="r">Change vs Oct 2025</th></tr></thead><tbody><tr><td>Organic sessions</td><td class="r">566</td><td class="r">502</td><td class="r"><span class="dp up">&#9650; +12.7%</span></td><td class="r">361</td><td class="r"><span class="dp up">&#9650; +56.8%</span></td></tr><tr><td>Organic users</td><td class="r">471</td><td class="r">424</td><td class="r"><span class="dp up">&#9650; +11.1%</span></td><td class="r">298</td><td class="r"><span class="dp up">&#9650; +58.1%</span></td></tr><tr><td>Average engagement time per session</td><td class="r">1m 24s</td><td class="r">1m 15s</td><td class="r"><span class="dp up">&#9650; +12.0%</span></td><td class="r">1m 02s</td><td class="r"><span class="dp up">&#9650; +35.5%</span></td></tr></tbody></table></div>
+<h3>Where visits came from</h3>
+<div class="tw"><table class="tbl"><thead><tr><th>Channel</th><th class="r">October sessions</th><th class="r">September sessions</th><th class="r">Change</th></tr></thead><tbody><tr><td>Organic Search</td><td class="r">566</td><td class="r">502</td><td class="r"><span class="dp up">&#9650; +12.7%</span></td></tr><tr><td>Direct</td><td class="r">262</td><td class="r">249</td><td class="r"><span class="dp up">&#9650; +5.2%</span></td></tr><tr><td>Referral</td><td class="r">71</td><td class="r">64</td><td class="r"><span class="dp up">&#9650; +10.9%</span></td></tr><tr><td>Social</td><td class="r">58</td><td class="r">55</td><td class="r"><span class="dp up">&#9650; +5.5%</span></td></tr><tr><td>Email</td><td class="r">21</td><td class="r">24</td><td class="r"><span class="dp down">&#9660; -12.5%</span></td></tr><tr><td>Other</td><td class="r">8</td><td class="r">7</td><td class="r"><span class="dp up">&#9650; +14.3%</span></td></tr><tr class="hl"><td>All channels</td><td class="r">986</td><td class="r">901</td><td class="r"><span class="dp up">&#9650; +9.4%</span></td></tr></tbody></table></div>
+<p>Email was the only channel that fell, by three sessions, which is normal variation at this size.</p>
+<div class="cc"><div class="ct">Sessions by channel, October 2026</div><svg viewBox="0 0 640 252" style="direction:ltr;unicode-bidi:embed" role="img" aria-label="Sessions by channel, October 2026" class="chart wide"><title>Sessions by channel, October 2026</title>
+<text class="lb" x="140" y="54">Organic Search</text><rect class="bar" x="150" y="43" width="367.9" height="16" rx="4" fill="#1D4ED8"/><rect class="fade" x="525.9" y="42" width="31.1" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="541.5" y="54.5">566</text>
+<text class="lb" x="140" y="86">Direct</text><rect class="bar" x="150" y="75" width="170.3" height="16" rx="4" fill="#1D4ED8"/><rect class="fade" x="328.3" y="74" width="31.1" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="343.8" y="86.5">262</text>
+<text class="lb" x="140" y="118">Referral</text><rect class="bar" x="150" y="107" width="46.1" height="16" rx="4" fill="#1D4ED8"/><rect class="fade" x="204.2" y="106" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="216.8" y="118.5">71</text>
+<text class="lb" x="140" y="150">Social</text><rect class="bar" x="150" y="139" width="37.7" height="16" rx="4" fill="#1D4ED8"/><rect class="fade" x="195.7" y="138" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="208.4" y="150.5">58</text>
+<text class="lb" x="140" y="182">Email</text><rect class="bar" x="150" y="171" width="13.7" height="16" rx="4" fill="#1D4ED8"/><rect class="fade" x="171.7" y="170" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="184.3" y="182.5">21</text>
+<text class="lb" x="140" y="214">Other</text><rect class="bar" x="150" y="203" width="5.2" height="16" rx="4" fill="#1D4ED8"/><rect class="fade" x="163.2" y="202" width="19.7" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="173" y="214.5">8</text></svg></div>
+<div class="cc"><div class="ct">Organic sessions by month</div><svg viewBox="0 0 640 250" style="direction:ltr;unicode-bidi:embed" role="img" aria-label="Organic sessions by month" class="chart"><title>Organic sessions by month</title>
+<line class="gl" x1="48" y1="216" x2="618" y2="216"/><text class="ax e" x="42" y="219">300</text><line class="gl" x1="48" y1="174.5" x2="618" y2="174.5"/><text class="ax e" x="42" y="177.5">380</text><line class="gl" x1="48" y1="133" x2="618" y2="133"/><text class="ax e" x="42" y="136">460</text><line class="gl" x1="48" y1="91.5" x2="618" y2="91.5"/><text class="ax e" x="42" y="94.5">540</text><line class="gl" x1="48" y1="50" x2="618" y2="50"/><text class="ax e" x="42" y="53">620</text>
+<text class="ax" x="72" y="234">May</text><text class="ax" x="178" y="234">Jun</text><text class="ax" x="284" y="234">Jul</text><text class="ax" x="390" y="234">Aug</text><text class="ax" x="496" y="234">Sep</text><text class="ax" x="602" y="234">Oct</text>
+<defs><linearGradient id="ag1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D4ED8" stop-opacity=".22"/><stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/></linearGradient></defs>
+<path class="fade" d="M72,189 L178,169.8 L284,148 L390,154.8 L496,111.2 L602,78 L602,216 L72,216 Z" fill="url(#ag1)"/><path class="ln draw" d="M72,189 L178,169.8 L284,148 L390,154.8 L496,111.2 L602,78" stroke="#1D4ED8" pathLength="1"/>
+<g class="fade"><circle class="dt" cx="72" cy="189" r="4" stroke="#1D4ED8"/><circle class="dt" cx="178" cy="169.8" r="4" stroke="#1D4ED8"/><circle class="dt" cx="284" cy="148" r="4" stroke="#1D4ED8"/><circle class="dt" cx="390" cy="154.8" r="4" stroke="#1D4ED8"/><circle class="dt" cx="496" cy="111.2" r="4" stroke="#1D4ED8"/><circle class="dt" cx="602" cy="78" r="4" stroke="#00a878"/></g>
+<g class="fade"><line class="cn" x1="72" y1="175" x2="72" y2="184" stroke="#1D4ED8"/><rect x="56.5" y="157" width="31.1" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="72" y="169.5">352</text>
+<line class="cn" x1="178" y1="155.8" x2="178" y2="164.8" stroke="#1D4ED8"/><rect x="162.4" y="137.8" width="31.1" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="178" y="150.3">389</text>
+<line class="cn" x1="284" y1="134" x2="284" y2="143" stroke="#1D4ED8"/><rect x="268.4" y="116" width="31.1" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="284" y="128.5">431</text>
+<line class="cn" x1="390" y1="140.8" x2="390" y2="149.8" stroke="#1D4ED8"/><rect x="374.4" y="122.8" width="31.1" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="390" y="135.3">418</text>
+<line class="cn" x1="496" y1="97.2" x2="496" y2="106.2" stroke="#1D4ED8"/><rect x="480.4" y="79.2" width="31.1" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="496" y="91.7">502</text>
+<line class="cn" x1="602" y1="64" x2="602" y2="73" stroke="#00a878"/><rect x="586.5" y="46" width="31.1" height="18" rx="5" fill="#00a878"/><text class="pt" x="602" y="58.5">566</text></g></svg></div></section>
+<section class="section" id="s4"><div class="sh"><span class="eb">04 / Search</span><h2>Search Performance</h2><span class="rule"></span></div><p>Google showed the site 18,940 times in October and people clicked 512 times, both up 16.1%. The click-through rate (the share of views that turn into a click) held at 2.7%, so the extra clicks came from showing up more often. The title rewrites made this month should lift that figure from November. The average position improved from 15.1 to 14.2, where a lower number is better.</p><p class="note">Context: results across local dental searches shifted in August, which fits the dip in clicks that month (351, down from 372). Clicks have grown every month since.</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Metric</th><th class="r">October 2026</th><th class="r">September 2026</th><th class="r">Change</th></tr></thead><tbody><tr><td>Clicks</td><td class="r">512</td><td class="r">441</td><td class="r"><span class="dp up">&#9650; +16.1%</span></td></tr><tr><td>Impressions</td><td class="r">18,940</td><td class="r">16,310</td><td class="r"><span class="dp up">&#9650; +16.1%</span></td></tr><tr><td>Click-through rate</td><td class="r">2.7%</td><td class="r">2.7%</td><td class="r"><span class="dp flat">0.0 pp</span></td></tr><tr><td>Average position</td><td class="r">14.2</td><td class="r">15.1</td><td class="r"><span class="dp up">&#9650; 0.9 places better</span></td></tr></tbody></table></div>
+<div class="g3">
+<div class="cc"><div class="ct">Clicks</div><svg viewBox="0 0 380 240" style="direction:ltr;unicode-bidi:embed" role="img" aria-label="Search clicks by month" class="chart"><title>Search clicks by month</title>
+<line class="gl" x1="48" y1="206" x2="358" y2="206"/><text class="ax e" x="42" y="209">250</text><line class="gl" x1="48" y1="167" x2="358" y2="167"/><text class="ax e" x="42" y="170">325</text><line class="gl" x1="48" y1="128" x2="358" y2="128"/><text class="ax e" x="42" y="131">400</text><line class="gl" x1="48" y1="89" x2="358" y2="89"/><text class="ax e" x="42" y="92">475</text><line class="gl" x1="48" y1="50" x2="358" y2="50"/><text class="ax e" x="42" y="53">550</text>
+<text class="ax" x="72" y="224">May</text><text class="ax" x="126" y="224">Jun</text><text class="ax" x="180" y="224">Jul</text><text class="ax" x="234" y="224">Aug</text><text class="ax" x="288" y="224">Sep</text><text class="ax" x="342" y="224">Oct</text>
+<defs><linearGradient id="ag2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D4ED8" stop-opacity=".22"/><stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/></linearGradient></defs>
+<path class="fade" d="M72,181 L126,163.9 L180,142.6 L234,153.5 L288,106.7 L342,69.8 L342,206 L72,206 Z" fill="url(#ag2)"/><path class="ln draw" d="M72,181 L126,163.9 L180,142.6 L234,153.5 L288,106.7 L342,69.8" stroke="#1D4ED8" pathLength="1"/>
+<g class="fade"><circle class="dt" cx="72" cy="181" r="4" stroke="#1D4ED8"/><circle class="dt" cx="126" cy="163.9" r="4" stroke="#1D4ED8"/><circle class="dt" cx="180" cy="142.6" r="4" stroke="#1D4ED8"/><circle class="dt" cx="234" cy="153.5" r="4" stroke="#1D4ED8"/><circle class="dt" cx="288" cy="106.7" r="4" stroke="#1D4ED8"/><circle class="dt" cx="342" cy="69.8" r="4" stroke="#00a878"/>
+<line class="cn" x1="72" y1="167" x2="72" y2="176" stroke="#1D4ED8"/><rect x="56.5" y="149" width="31.1" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="72" y="161.5">298</text>
+<line class="cn" x1="126" y1="149.9" x2="126" y2="158.9" stroke="#1D4ED8"/><rect x="110.5" y="131.9" width="31.1" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="126" y="144.4">331</text>
+<line class="cn" x1="180" y1="128.6" x2="180" y2="137.6" stroke="#1D4ED8"/><rect x="164.4" y="110.6" width="31.1" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="180" y="123.1">372</text>
+<line class="cn" x1="234" y1="139.5" x2="234" y2="148.5" stroke="#1D4ED8"/><rect x="218.4" y="121.5" width="31.1" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="234" y="134">351</text>
+<line class="cn" x1="288" y1="92.7" x2="288" y2="101.7" stroke="#1D4ED8"/><rect x="272.4" y="74.7" width="31.1" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="288" y="87.2">441</text>
+<line class="cn" x1="342" y1="55.8" x2="342" y2="64.8" stroke="#00a878"/><rect x="326.4" y="37.8" width="31.1" height="18" rx="5" fill="#00a878"/><text class="pt" x="342" y="50.3">512</text></g></svg></div>
+<div class="cc"><div class="ct">Impressions</div><svg viewBox="0 0 380 240" style="direction:ltr;unicode-bidi:embed" role="img" aria-label="Search impressions by month" class="chart"><title>Search impressions by month</title>
+<line class="gl" x1="48" y1="206" x2="358" y2="206"/><text class="ax e" x="42" y="209">8.0k</text><line class="gl" x1="48" y1="167" x2="358" y2="167"/><text class="ax e" x="42" y="170">11.5k</text><line class="gl" x1="48" y1="128" x2="358" y2="128"/><text class="ax e" x="42" y="131">15.0k</text><line class="gl" x1="48" y1="89" x2="358" y2="89"/><text class="ax e" x="42" y="92">18.5k</text><line class="gl" x1="48" y1="50" x2="358" y2="50"/><text class="ax e" x="42" y="53">22.0k</text>
+<text class="ax" x="72" y="224">May</text><text class="ax" x="126" y="224">Jun</text><text class="ax" x="180" y="224">Jul</text><text class="ax" x="234" y="224">Aug</text><text class="ax" x="288" y="224">Sep</text><text class="ax" x="342" y="224">Oct</text>
+<defs><linearGradient id="ag3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14B8A6" stop-opacity=".22"/><stop offset="1" stop-color="#14B8A6" stop-opacity="0"/></linearGradient></defs>
+<path class="fade" d="M72,169.9 L126,156.1 L180,140.3 L234,147.4 L288,113.4 L342,84.1 L342,206 L72,206 Z" fill="url(#ag3)"/><path class="ln draw" d="M72,169.9 L126,156.1 L180,140.3 L234,147.4 L288,113.4 L342,84.1" stroke="#14B8A6" pathLength="1"/>
+<g class="fade"><circle class="dt" cx="72" cy="169.9" r="4" stroke="#14B8A6"/><circle class="dt" cx="126" cy="156.1" r="4" stroke="#14B8A6"/><circle class="dt" cx="180" cy="140.3" r="4" stroke="#14B8A6"/><circle class="dt" cx="234" cy="147.4" r="4" stroke="#14B8A6"/><circle class="dt" cx="288" cy="113.4" r="4" stroke="#14B8A6"/><circle class="dt" cx="342" cy="84.1" r="4" stroke="#00a878"/>
+<line class="cn" x1="72" y1="155.9" x2="72" y2="164.9" stroke="#14B8A6"/><rect x="50.8" y="137.9" width="42.5" height="18" rx="5" fill="#14B8A6"/><text class="pt" x="72" y="150.4">11.2k</text>
+<line class="cn" x1="126" y1="142.1" x2="126" y2="151.1" stroke="#14B8A6"/><rect x="104.8" y="124.1" width="42.5" height="18" rx="5" fill="#14B8A6"/><text class="pt" x="126" y="136.6">12.5k</text>
+<line class="cn" x1="180" y1="126.3" x2="180" y2="135.3" stroke="#14B8A6"/><rect x="158.8" y="108.3" width="42.5" height="18" rx="5" fill="#14B8A6"/><text class="pt" x="180" y="120.8">13.9k</text>
+<line class="cn" x1="234" y1="133.4" x2="234" y2="142.4" stroke="#14B8A6"/><rect x="212.8" y="115.4" width="42.5" height="18" rx="5" fill="#14B8A6"/><text class="pt" x="234" y="127.9">13.3k</text>
+<line class="cn" x1="288" y1="99.4" x2="288" y2="108.4" stroke="#14B8A6"/><rect x="266.8" y="81.4" width="42.5" height="18" rx="5" fill="#14B8A6"/><text class="pt" x="288" y="93.9">16.3k</text>
+<line class="cn" x1="342" y1="70.1" x2="342" y2="79.1" stroke="#00a878"/><rect x="320.8" y="52.1" width="42.5" height="18" rx="5" fill="#00a878"/><text class="pt" x="342" y="64.6">18.9k</text></g></svg></div>
+<div class="cc"><div class="ct">Click-through rate</div><svg viewBox="0 0 380 240" style="direction:ltr;unicode-bidi:embed" role="img" aria-label="Click-through rate by month" class="chart"><title>Click-through rate by month</title>
+<line class="gl" x1="48" y1="206" x2="358" y2="206"/><text class="ax e" x="42" y="209">2.40%</text><line class="gl" x1="48" y1="167" x2="358" y2="167"/><text class="ax e" x="42" y="170">2.52%</text><line class="gl" x1="48" y1="128" x2="358" y2="128"/><text class="ax e" x="42" y="131">2.65%</text><line class="gl" x1="48" y1="89" x2="358" y2="89"/><text class="ax e" x="42" y="92">2.77%</text><line class="gl" x1="48" y1="50" x2="358" y2="50"/><text class="ax e" x="42" y="53">2.90%</text>
+<text class="ax" x="72" y="224">May</text><text class="ax" x="126" y="224">Jun</text><text class="ax" x="180" y="224">Jul</text><text class="ax" x="234" y="224">Aug</text><text class="ax" x="288" y="224">Sep</text><text class="ax" x="342" y="224">Oct</text>
+<defs><linearGradient id="ag4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D4ED8" stop-opacity=".22"/><stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/></linearGradient></defs>
+<path class="fade" d="M72,128 L126,128 L180,118.6 L234,128 L288,112.4 L342,112.4 L342,206 L72,206 Z" fill="url(#ag4)"/><path class="ln draw" d="M72,128 L126,128 L180,118.6 L234,128 L288,112.4 L342,112.4" stroke="#1D4ED8" pathLength="1"/>
+<g class="fade"><circle class="dt" cx="72" cy="128" r="4" stroke="#1D4ED8"/><circle class="dt" cx="126" cy="128" r="4" stroke="#1D4ED8"/><circle class="dt" cx="180" cy="118.6" r="4" stroke="#1D4ED8"/><circle class="dt" cx="234" cy="128" r="4" stroke="#1D4ED8"/><circle class="dt" cx="288" cy="112.4" r="4" stroke="#1D4ED8"/><circle class="dt" cx="342" cy="112.4" r="4" stroke="#00a878"/>
+<line class="cn" x1="72" y1="114" x2="72" y2="123" stroke="#1D4ED8"/><rect x="50.8" y="96" width="42.5" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="72" y="108.5">2.65%</text>
+<line class="cn" x1="126" y1="114" x2="126" y2="123" stroke="#1D4ED8"/><rect x="104.8" y="96" width="42.5" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="126" y="108.5">2.65%</text>
+<line class="cn" x1="180" y1="104.6" x2="180" y2="113.6" stroke="#1D4ED8"/><rect x="158.8" y="86.6" width="42.5" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="180" y="99.1">2.68%</text>
+<line class="cn" x1="234" y1="114" x2="234" y2="123" stroke="#1D4ED8"/><rect x="212.8" y="96" width="42.5" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="234" y="108.5">2.65%</text>
+<line class="cn" x1="288" y1="98.4" x2="288" y2="107.4" stroke="#1D4ED8"/><rect x="266.8" y="80.4" width="42.5" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="288" y="92.9">2.70%</text>
+<line class="cn" x1="342" y1="98.4" x2="342" y2="107.4" stroke="#00a878"/><rect x="320.8" y="80.4" width="42.5" height="18" rx="5" fill="#00a878"/><text class="pt" x="342" y="92.9">2.70%</text></g></svg></div>
+</div>
+<h3>Top 10 search queries</h3>
+<div class="tw"><table class="tbl"><thead><tr><th>Query</th><th class="r">Clicks</th><th class="r">Impressions</th><th class="r">CTR</th><th class="r">Avg position</th><th class="r">Monthly searches</th></tr></thead><tbody><tr><td>brightside dental austin</td><td class="r">96</td><td class="r">410</td><td class="r">23.4%</td><td class="r">1.2</td><td class="r">210</td></tr><tr><td>dentist south austin</td><td class="r">58</td><td class="r">1,920</td><td class="r">3.0%</td><td class="r">6.3</td><td class="r">480</td></tr><tr><td>teeth whitening austin</td><td class="r">47</td><td class="r">1,640</td><td class="r">2.9%</td><td class="r">7.4</td><td class="r">1,300</td></tr><tr><td>emergency dentist austin</td><td class="r">39</td><td class="r">2,310</td><td class="r">1.7%</td><td class="r">8.9</td><td class="r">1,600</td></tr><tr><td>family dentist austin tx</td><td class="r">34</td><td class="r">1,480</td><td class="r">2.3%</td><td class="r">9.1</td><td class="r">590</td></tr><tr><td>dental implants austin</td><td class="r">29</td><td class="r">2,760</td><td class="r">1.1%</td><td class="r">12.6</td><td class="r">2,400</td></tr><tr><td>invisalign austin</td><td class="r">24</td><td class="r">1,950</td><td class="r">1.2%</td><td class="r">11.8</td><td class="r">3,600</td></tr><tr><td>cosmetic dentist south austin</td><td class="r">22</td><td class="r">740</td><td class="r">3.0%</td><td class="r">5.6</td><td class="r">170</td></tr><tr><td>dentist accepting new patients austin</td><td class="r">18</td><td class="r">910</td><td class="r">2.0%</td><td class="r">10.4</td><td class="r">N/A</td></tr><tr><td>sedation dentistry austin</td><td class="r">15</td><td class="r">1,180</td><td class="r">1.3%</td><td class="r">13.7</td><td class="r">390</td></tr></tbody></table></div>
+<h3>Top 10 pages</h3>
+<div class="tw"><table class="tbl"><thead><tr><th>Page</th><th class="r">Clicks</th><th class="r">Impressions</th><th class="r">CTR</th><th class="r">Avg position</th></tr></thead><tbody><tr><td>/</td><td class="r">134</td><td class="r">3,980</td><td class="r">3.4%</td><td class="r">6.1</td></tr><tr><td>/services/teeth-whitening</td><td class="r">71</td><td class="r">2,260</td><td class="r">3.1%</td><td class="r">7.0</td></tr><tr><td>/services/dental-implants</td><td class="r">52</td><td class="r">3,410</td><td class="r">1.5%</td><td class="r">11.9</td></tr><tr><td>/emergency-dentist</td><td class="r">47</td><td class="r">2,700</td><td class="r">1.7%</td><td class="r">8.7</td></tr><tr><td>/services/invisalign</td><td class="r">31</td><td class="r">2,240</td><td class="r">1.4%</td><td class="r">11.5</td></tr><tr><td>/our-team</td><td class="r">28</td><td class="r">640</td><td class="r">4.4%</td><td class="r">5.2</td></tr><tr><td>/blog/how-long-does-teeth-whitening-last</td><td class="r">26</td><td class="r">1,310</td><td class="r">2.0%</td><td class="r">9.4</td></tr><tr><td>/services/cosmetic-dentistry</td><td class="r">24</td><td class="r">1,150</td><td class="r">2.1%</td><td class="r">8.1</td></tr><tr><td>/new-patients</td><td class="r">21</td><td class="r">830</td><td class="r">2.5%</td><td class="r">6.9</td></tr><tr><td>/contact</td><td class="r">19</td><td class="r">520</td><td class="r">3.7%</td><td class="r">4.4</td></tr></tbody></table></div>
+<h3>AI visibility (Google AI Overviews)</h3><p class="note">This is visibility in AI-written answers. It is not website traffic.</p><p>AI Overviews are the short written answers Google shows above the normal results. The practice is mentioned and cited more often than last month.</p>
+<div class="cards"><div class="mc"><div class="lab">Domain mentions</div><div class="val"><span data-count="14" data-dec="0" data-pre="" data-suf="">14</span></div><div><span class="dp up">&#9650; +5 vs Sep</span></div><div class="sub">9 last month</div></div><div class="mc"><div class="lab">AI search volume</div><div class="val"><span data-count="1850" data-dec="0" data-pre="" data-suf="">1,850</span></div><div><span class="dp up">&#9650; +54.2%</span></div><div class="sub">1,200 last month</div></div></div>
+<h3>Sources cited most often in AI Overviews</h3>
+<div class="tw"><table class="tbl"><thead><tr><th>Source</th><th class="r">Citations this month</th><th class="r">Citations last month</th></tr></thead><tbody><tr><td>healthyteethguide.example</td><td class="r">38</td><td class="r">36</td></tr><tr><td>southaustinsmiles.example</td><td class="r">22</td><td class="r">21</td></tr><tr class="hl"><td>brightsidedental.example</td><td class="r">14</td><td class="r">9</td></tr><tr><td>capitalcitydental.example</td><td class="r">12</td><td class="r">15</td></tr><tr><td>dentalanswers.example</td><td class="r">11</td><td class="r">10</td></tr></tbody></table></div>
+<div class="cards"><div class="mc"><div class="lab">Searches that show an AI Overview</div><div class="val"><span data-count="19" data-dec="0" data-pre="" data-suf="">19</span></div><div><span class="dp up">&#9650; +2 vs Sep</span></div><div class="sub">Of 62 searches where the site ranks</div></div><div class="mc"><div class="lab">Overviews that cite the practice</div><div class="val"><span data-count="4" data-dec="0" data-pre="" data-suf="">4</span></div><div><span class="dp up">&#9650; +2 vs Sep</span></div><div class="sub">Up from 2 of 17 last month</div></div></div>
+<h3>Tracked AI questions (ChatGPT)</h3><p>We asked the same five questions three times each. The table shows how often the practice was mentioned and how often it was named first.</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Question</th><th>Mentioned (of 3 runs)</th><th>Named first</th><th>Vs last month</th><th>Vs May baseline</th><th>Competitors named most often</th></tr></thead><tbody><tr><td>Who is a good family dentist in South Austin?</td><td>2 of 3</td><td>1 of 3</td><td>Up from 1 of 3</td><td>Up from 0 of 3</td><td>South Austin Smiles, Capital City Dental Group</td></tr><tr><td>Where can I get teeth whitening in Austin?</td><td>3 of 3</td><td>2 of 3</td><td>Up from 2 of 3</td><td>Up from 1 of 3</td><td>Zilker Dental Studio</td></tr><tr><td>Which Austin dentist offers same-day emergency appointments?</td><td>1 of 3</td><td>0 of 3</td><td>No change</td><td>Up from 0 of 3</td><td>Capital City Dental Group, Barton Springs Family Dental</td></tr><tr><td>Who is the best dentist for nervous patients in Austin?</td><td>0 of 3</td><td>0 of 3</td><td>Down from 1 of 3</td><td>No change</td><td>Capital City Dental Group, Zilker Dental Studio</td></tr><tr><td>Is there a dentist in Austin that offers Invisalign?</td><td>2 of 3</td><td>1 of 3</td><td>No change</td><td>Up from 0 of 3</td><td>Zilker Dental Studio</td></tr></tbody></table></div>
+<p class="note">AI answers vary from one run to the next, so we report this as a trend, not a ranking.</p></section>
+<section class="section" id="s5"><div class="sh"><span class="eb">05 / Keywords</span><h2>Keyword Rankings</h2><span class="rule"></span></div><p>46 keywords now rank in the top 10, up from 38 in September and 17 when work began in May. Six keywords reached a new ranking milestone this month. Four keywords slipped, led by weekend dentist austin, which lost four places after a competitor added a new page. The drop on emergency dentist austin is on next month's list.</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Ranking group</th><th class="r">October 2026</th><th class="r">September 2026</th><th class="r">Change</th></tr></thead><tbody><tr><td>Position 1</td><td class="r">6</td><td class="r">5</td><td class="r"><span class="dp up">&#9650; +1</span></td></tr><tr><td>Positions 2-3</td><td class="r">9</td><td class="r">7</td><td class="r"><span class="dp up">&#9650; +2</span></td></tr><tr><td>Positions 4-10</td><td class="r">31</td><td class="r">26</td><td class="r"><span class="dp up">&#9650; +5</span></td></tr><tr><td>Positions 11-20</td><td class="r">48</td><td class="r">46</td><td class="r"><span class="dp up">&#9650; +2</span></td></tr><tr><td>Positions 21-30</td><td class="r">41</td><td class="r">40</td><td class="r"><span class="dp up">&#9650; +1</span></td></tr><tr><td>Positions 31-50</td><td class="r">52</td><td class="r">47</td><td class="r"><span class="dp up">&#9650; +5</span></td></tr><tr><td>Positions 51-100</td><td class="r">27</td><td class="r">25</td><td class="r"><span class="dp up">&#9650; +2</span></td></tr><tr class="hl"><td>All ranked keywords</td><td class="r">214</td><td class="r">196</td><td class="r"><span class="dp up">&#9650; +18</span></td></tr></tbody></table></div>
+<div class="cc"><div class="ct">Keywords by ranking group <span class="lg"><i style="background:#1D4ED8"></i>October <i style="background:#c3cddd"></i>September</span></div><svg viewBox="0 0 640 382" style="direction:ltr;unicode-bidi:embed" role="img" aria-label="Keywords by ranking group, October compared with September" class="chart wide"><title>Keywords by ranking group, October compared with September</title>
+<text class="lb" x="140" y="61">Position 1</text><rect class="bar" x="150" y="41" width="39" height="14" rx="4" fill="#1D4ED8"/><rect class="fade" x="197" y="39" width="19.7" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="206.8" y="51.5">6</text><rect class="bar" x="150" y="61" width="32.5" height="14" rx="4" fill="#c3cddd"/><rect class="fade" x="190.5" y="59" width="19.7" height="18" rx="5" fill="#5b6b88"/><text class="pt fade" x="200.3" y="71.5">5</text>
+<text class="lb" x="140" y="107">Positions 2-3</text><rect class="bar" x="150" y="87" width="58.5" height="14" rx="4" fill="#1D4ED8"/><rect class="fade" x="216.5" y="85" width="19.7" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="226.3" y="97.5">9</text><rect class="bar" x="150" y="107" width="45.5" height="14" rx="4" fill="#c3cddd"/><rect class="fade" x="203.5" y="105" width="19.7" height="18" rx="5" fill="#5b6b88"/><text class="pt fade" x="213.3" y="117.5">7</text>
+<text class="lb" x="140" y="153">Positions 4-10</text><rect class="bar" x="150" y="133" width="201.5" height="14" rx="4" fill="#1D4ED8"/><rect class="fade" x="359.5" y="131" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="372.2" y="143.5">31</text><rect class="bar" x="150" y="153" width="169" height="14" rx="4" fill="#c3cddd"/><rect class="fade" x="327" y="151" width="25.4" height="18" rx="5" fill="#5b6b88"/><text class="pt fade" x="339.7" y="163.5">26</text>
+<text class="lb" x="140" y="199">Positions 11-20</text><rect class="bar" x="150" y="179" width="312" height="14" rx="4" fill="#1D4ED8"/><rect class="fade" x="470" y="177" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="482.7" y="189.5">48</text><rect class="bar" x="150" y="199" width="299" height="14" rx="4" fill="#c3cddd"/><rect class="fade" x="457" y="197" width="25.4" height="18" rx="5" fill="#5b6b88"/><text class="pt fade" x="469.7" y="209.5">46</text>
+<text class="lb" x="140" y="245">Positions 21-30</text><rect class="bar" x="150" y="225" width="266.5" height="14" rx="4" fill="#1D4ED8"/><rect class="fade" x="424.5" y="223" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="437.2" y="235.5">41</text><rect class="bar" x="150" y="245" width="260" height="14" rx="4" fill="#c3cddd"/><rect class="fade" x="418" y="243" width="25.4" height="18" rx="5" fill="#5b6b88"/><text class="pt fade" x="430.7" y="255.5">40</text>
+<text class="lb" x="140" y="291">Positions 31-50</text><rect class="bar" x="150" y="271" width="338" height="14" rx="4" fill="#1D4ED8"/><rect class="fade" x="496" y="269" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="508.7" y="281.5">52</text><rect class="bar" x="150" y="291" width="305.5" height="14" rx="4" fill="#c3cddd"/><rect class="fade" x="463.5" y="289" width="25.4" height="18" rx="5" fill="#5b6b88"/><text class="pt fade" x="476.2" y="301.5">47</text>
+<text class="lb" x="140" y="337">Positions 51-100</text><rect class="bar" x="150" y="317" width="175.5" height="14" rx="4" fill="#1D4ED8"/><rect class="fade" x="333.5" y="315" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="346.2" y="327.5">27</text><rect class="bar" x="150" y="337" width="162.5" height="14" rx="4" fill="#c3cddd"/><rect class="fade" x="320.5" y="335" width="25.4" height="18" rx="5" fill="#5b6b88"/><text class="pt fade" x="333.2" y="347.5">25</text></svg></div>
+<h3>Ranking milestones</h3>
+<div class="ms"><div class="mcard"><div class="tr">🏆</div><div class="kw">dentist 78704 austin</div><div class="mi">Reached position 1</div><span class="pb">#1</span><div class="was">was #3</div></div><div class="mcard"><div class="tr">⭐</div><div class="kw">dentist 78745</div><div class="mi">Entered the top 3</div><span class="pb">#3</span><div class="was">was #6</div></div><div class="mcard"><div class="tr">⭐</div><div class="kw">cosmetic dentist south austin</div><div class="mi">Entered the top 5</div><span class="pb">#5</span><div class="was">was #8</div></div><div class="mcard"><div class="tr">⭐</div><div class="kw">teeth whitening austin</div><div class="mi">Entered the top 10</div><span class="pb">#7</span><div class="was">was #11</div></div><div class="mcard"><div class="tr">⭐</div><div class="kw">family dentist austin tx</div><div class="mi">Entered the top 10</div><span class="pb">#9</span><div class="was">was #12</div></div><div class="mcard"><div class="tr">⭐</div><div class="kw">dentist accepting new patients austin</div><div class="mi">Entered the top 10</div><span class="pb">#10</span><div class="was">was #14</div></div></div>
+<div class="tw"><table class="tbl"><thead><tr><th>Keyword</th><th>Milestone</th><th class="r">Position now</th><th class="r">Position last month</th><th>Page</th></tr></thead><tbody><tr><td>dentist 78704 austin</td><td>Reached position 1</td><td class="r">1</td><td class="r">3</td><td>/</td></tr><tr><td>dentist 78745</td><td>Entered the top 3</td><td class="r">3</td><td class="r">6</td><td>/</td></tr><tr><td>cosmetic dentist south austin</td><td>Entered the top 5</td><td class="r">5</td><td class="r">8</td><td>/services/cosmetic-dentistry</td></tr><tr><td>teeth whitening austin</td><td>Entered the top 10</td><td class="r">7</td><td class="r">11</td><td>/services/teeth-whitening</td></tr><tr><td>family dentist austin tx</td><td>Entered the top 10</td><td class="r">9</td><td class="r">12</td><td>/</td></tr><tr><td>dentist accepting new patients austin</td><td>Entered the top 10</td><td class="r">10</td><td class="r">14</td><td>/new-patients</td></tr></tbody></table></div>
+<h3>Biggest movers</h3>
+<div class="tw"><table class="tbl"><thead><tr><th>Keyword</th><th class="r">Position now</th><th class="r">Last month</th><th class="r">Change</th><th class="r">Monthly searches</th></tr></thead><tbody><tr><td>dentist 78704 austin</td><td class="r">1</td><td class="r">3</td><td class="r"><span class="dp up">&#9650; +2 places</span></td><td class="r">140</td></tr><tr><td>dentist 78745</td><td class="r">3</td><td class="r">6</td><td class="r"><span class="dp up">&#9650; +3 places</span></td><td class="r">90</td></tr><tr><td>cosmetic dentist south austin</td><td class="r">5</td><td class="r">8</td><td class="r"><span class="dp up">&#9650; +3 places</span></td><td class="r">170</td></tr><tr><td>teeth whitening austin</td><td class="r">7</td><td class="r">11</td><td class="r"><span class="dp up">&#9650; +4 places</span></td><td class="r">1,300</td></tr><tr><td>dentist accepting new patients austin</td><td class="r">10</td><td class="r">14</td><td class="r"><span class="dp up">&#9650; +4 places</span></td><td class="r">260</td></tr><tr><td>invisalign austin</td><td class="r">12</td><td class="r">14</td><td class="r"><span class="dp up">&#9650; +2 places</span></td><td class="r">3,600</td></tr><tr><td>emergency dentist austin</td><td class="r">9</td><td class="r">7</td><td class="r"><span class="dp down">&#9660; -2 places</span></td><td class="r">1,600</td></tr><tr><td>dental implants austin</td><td class="r">13</td><td class="r">11</td><td class="r"><span class="dp down">&#9660; -2 places</span></td><td class="r">2,400</td></tr><tr><td>sedation dentistry austin</td><td class="r">14</td><td class="r">12</td><td class="r"><span class="dp down">&#9660; -2 places</span></td><td class="r">390</td></tr><tr><td>weekend dentist austin</td><td class="r">23</td><td class="r">19</td><td class="r"><span class="dp down">&#9660; -4 places</span></td><td class="r">320</td></tr></tbody></table></div>
+<h3>New in the top 20</h3>
+<div class="tw"><table class="tbl"><thead><tr><th>Keyword</th><th class="r">Position</th><th class="r">Monthly searches</th><th>Page</th></tr></thead><tbody><tr><td>same day crowns austin</td><td class="r">16</td><td class="r">170</td><td>/services/same-day-crowns</td></tr><tr><td>pediatric dentist south austin</td><td class="r">17</td><td class="r">210</td><td>/services/pediatric-dentistry</td></tr><tr><td>dental implant cost austin</td><td class="r">18</td><td class="r">720</td><td>/blog/dental-implant-cost-austin</td></tr><tr><td>tooth extraction austin</td><td class="r">19</td><td class="r">480</td><td>/services/oral-surgery</td></tr><tr><td>wisdom teeth removal austin</td><td class="r">20</td><td class="r">1,000</td><td>/services/oral-surgery</td></tr><tr><td>what to do in a dental emergency</td><td class="r">14</td><td class="r">590</td><td>/blog/dental-emergency-guide</td></tr></tbody></table></div></section>
+<section class="section" id="s6"><div class="sh"><span class="eb">06 / Authority</span><h2>Domain Authority and Backlinks</h2><span class="rule"></span></div><p>Domain Rank, a score for how trusted the site looks to search engines, rose from 19 to 21. Seven new referring domains (websites that link to ours) were added and two were lost, a net gain of five and a total of 59. All seven new links come from local or dental sources, which is the kind of link that carries weight for a local practice. No link needed to be disavowed this month.</p>
+<div class="cards"><div class="mc"><div class="lab">Domain Rank</div><div class="val"><span data-count="21" data-dec="0" data-pre="" data-suf="">21</span></div><div><span class="dp up">&#9650; +2</span></div><div class="sub">19 last month</div></div><div class="mc"><div class="lab">Referring domains</div><div class="val"><span data-count="59" data-dec="0" data-pre="" data-suf="">59</span></div><div><span class="dp up">&#9650; +5</span></div><div class="sub">7 new, 2 lost this month</div></div><div class="mc"><div class="lab">Total backlinks</div><div class="val"><span data-count="389" data-dec="0" data-pre="" data-suf="">389</span></div><div><span class="dp up">&#9650; +7</span></div><div class="sub">11 new, 4 lost this month</div></div><div class="mc"><div class="lab">Estimated traffic value</div><div class="val"><span data-count="2560" data-dec="0" data-pre="$" data-suf="">$2,560</span></div><div><span class="dp up">&#9650; +24.9%</span></div><div class="sub">Per month, $2,050 last month</div></div></div>
+<div class="g2">
+<div class="cc"><div class="ct">Domain Rank by month</div><svg viewBox="0 0 380 240" style="direction:ltr;unicode-bidi:embed" role="img" aria-label="Domain Rank by month" class="chart"><title>Domain Rank by month</title>
+<line class="gl" x1="48" y1="206" x2="358" y2="206"/><text class="ax e" x="42" y="209">10</text><line class="gl" x1="48" y1="167" x2="358" y2="167"/><text class="ax e" x="42" y="170">14</text><line class="gl" x1="48" y1="128" x2="358" y2="128"/><text class="ax e" x="42" y="131">18</text><line class="gl" x1="48" y1="89" x2="358" y2="89"/><text class="ax e" x="42" y="92">21</text><line class="gl" x1="48" y1="50" x2="358" y2="50"/><text class="ax e" x="42" y="53">25</text>
+<text class="ax" x="72" y="224">May</text><text class="ax" x="126" y="224">Jun</text><text class="ax" x="180" y="224">Jul</text><text class="ax" x="234" y="224">Aug</text><text class="ax" x="288" y="224">Sep</text><text class="ax" x="342" y="224">Oct</text>
+<defs><linearGradient id="ag5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D4ED8" stop-opacity=".22"/><stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/></linearGradient></defs>
+<path class="fade" d="M72,164.4 L126,143.6 L180,133.2 L234,133.2 L288,112.4 L342,91.6 L342,206 L72,206 Z" fill="url(#ag5)"/><path class="ln draw" d="M72,164.4 L126,143.6 L180,133.2 L234,133.2 L288,112.4 L342,91.6" stroke="#1D4ED8" pathLength="1"/>
+<g class="fade"><circle class="dt" cx="72" cy="164.4" r="4" stroke="#1D4ED8"/><circle class="dt" cx="126" cy="143.6" r="4" stroke="#1D4ED8"/><circle class="dt" cx="180" cy="133.2" r="4" stroke="#1D4ED8"/><circle class="dt" cx="234" cy="133.2" r="4" stroke="#1D4ED8"/><circle class="dt" cx="288" cy="112.4" r="4" stroke="#1D4ED8"/><circle class="dt" cx="342" cy="91.6" r="4" stroke="#00a878"/>
+<line class="cn" x1="72" y1="150.4" x2="72" y2="159.4" stroke="#1D4ED8"/><rect x="59.3" y="132.4" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="72" y="144.9">14</text>
+<line class="cn" x1="126" y1="129.6" x2="126" y2="138.6" stroke="#1D4ED8"/><rect x="113.3" y="111.6" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="126" y="124.1">16</text>
+<line class="cn" x1="180" y1="119.2" x2="180" y2="128.2" stroke="#1D4ED8"/><rect x="167.3" y="101.2" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="180" y="113.7">17</text>
+<line class="cn" x1="234" y1="119.2" x2="234" y2="128.2" stroke="#1D4ED8"/><rect x="221.3" y="101.2" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="234" y="113.7">17</text>
+<line class="cn" x1="288" y1="98.4" x2="288" y2="107.4" stroke="#1D4ED8"/><rect x="275.3" y="80.4" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="288" y="92.9">19</text>
+<line class="cn" x1="342" y1="77.6" x2="342" y2="86.6" stroke="#00a878"/><rect x="329.3" y="59.6" width="25.4" height="18" rx="5" fill="#00a878"/><text class="pt" x="342" y="72.1">21</text></g></svg></div>
+<div class="cc"><div class="ct">Referring domains by month</div><svg viewBox="0 0 380 240" style="direction:ltr;unicode-bidi:embed" role="img" aria-label="Referring domains by month" class="chart"><title>Referring domains by month</title>
+<line class="gl" x1="48" y1="206" x2="358" y2="206"/><text class="ax e" x="42" y="209">20</text><line class="gl" x1="48" y1="167" x2="358" y2="167"/><text class="ax e" x="42" y="170">32</text><line class="gl" x1="48" y1="128" x2="358" y2="128"/><text class="ax e" x="42" y="131">45</text><line class="gl" x1="48" y1="89" x2="358" y2="89"/><text class="ax e" x="42" y="92">58</text><line class="gl" x1="48" y1="50" x2="358" y2="50"/><text class="ax e" x="42" y="53">70</text>
+<text class="ax" x="72" y="224">May</text><text class="ax" x="126" y="224">Jun</text><text class="ax" x="180" y="224">Jul</text><text class="ax" x="234" y="224">Aug</text><text class="ax" x="288" y="224">Sep</text><text class="ax" x="342" y="224">Oct</text>
+<defs><linearGradient id="ag6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14B8A6" stop-opacity=".22"/><stop offset="1" stop-color="#14B8A6" stop-opacity="0"/></linearGradient></defs>
+<path class="fade" d="M72,171.7 L126,156.1 L180,140.5 L234,131.1 L288,99.9 L342,84.3 L342,206 L72,206 Z" fill="url(#ag6)"/><path class="ln draw" d="M72,171.7 L126,156.1 L180,140.5 L234,131.1 L288,99.9 L342,84.3" stroke="#14B8A6" pathLength="1"/>
+<g class="fade"><circle class="dt" cx="72" cy="171.7" r="4" stroke="#14B8A6"/><circle class="dt" cx="126" cy="156.1" r="4" stroke="#14B8A6"/><circle class="dt" cx="180" cy="140.5" r="4" stroke="#14B8A6"/><circle class="dt" cx="234" cy="131.1" r="4" stroke="#14B8A6"/><circle class="dt" cx="288" cy="99.9" r="4" stroke="#14B8A6"/><circle class="dt" cx="342" cy="84.3" r="4" stroke="#00a878"/>
+<line class="cn" x1="72" y1="157.7" x2="72" y2="166.7" stroke="#14B8A6"/><rect x="59.3" y="139.7" width="25.4" height="18" rx="5" fill="#14B8A6"/><text class="pt" x="72" y="152.2">31</text>
+<line class="cn" x1="126" y1="142.1" x2="126" y2="151.1" stroke="#14B8A6"/><rect x="113.3" y="124.1" width="25.4" height="18" rx="5" fill="#14B8A6"/><text class="pt" x="126" y="136.6">36</text>
+<line class="cn" x1="180" y1="126.5" x2="180" y2="135.5" stroke="#14B8A6"/><rect x="167.3" y="108.5" width="25.4" height="18" rx="5" fill="#14B8A6"/><text class="pt" x="180" y="121">41</text>
+<line class="cn" x1="234" y1="117.1" x2="234" y2="126.1" stroke="#14B8A6"/><rect x="221.3" y="99.1" width="25.4" height="18" rx="5" fill="#14B8A6"/><text class="pt" x="234" y="111.6">44</text>
+<line class="cn" x1="288" y1="85.9" x2="288" y2="94.9" stroke="#14B8A6"/><rect x="275.3" y="67.9" width="25.4" height="18" rx="5" fill="#14B8A6"/><text class="pt" x="288" y="80.4">54</text>
+<line class="cn" x1="342" y1="70.3" x2="342" y2="79.3" stroke="#00a878"/><rect x="329.3" y="52.3" width="25.4" height="18" rx="5" fill="#00a878"/><text class="pt" x="342" y="64.8">59</text></g></svg></div>
+</div>
+<div class="tw"><table class="tbl"><thead><tr><th>Metric</th><th class="r">October 2026</th><th class="r">September 2026</th><th class="r">May 2026 (start)</th></tr></thead><tbody><tr><td>Domain Rank</td><td class="r">21</td><td class="r">19</td><td class="r">14</td></tr><tr><td>Ranked keywords</td><td class="r">214</td><td class="r">196</td><td class="r">118</td></tr><tr><td>Estimated traffic value (per month)</td><td class="r">$2,560</td><td class="r">$2,050</td><td class="r">$1,180</td></tr><tr><td>Referring domains</td><td class="r">59</td><td class="r">54</td><td class="r">31</td></tr><tr><td>Total backlinks</td><td class="r">389</td><td class="r">382</td><td class="r">241</td></tr></tbody></table></div>
+<h3>New referring domains this month</h3>
+<div class="tw"><table class="tbl"><thead><tr><th>Website</th><th>Type of link</th></tr></thead><tbody><tr><td>austinlocalbiz.example</td><td>Local business directory</td></tr><tr><td>cityguidetx.example</td><td>Local business directory</td></tr><tr><td>texasdirectorypro.example</td><td>Local business directory</td></tr><tr><td>southlamarchamber.example</td><td>Community and chamber page</td></tr><tr><td>greatersouthaustin.example</td><td>Community sponsor page</td></tr><tr><td>travisdentalsupply.example</td><td>Dental supplier listing</td></tr><tr><td>austinmetrodaily.example</td><td>Local news mention</td></tr></tbody></table></div>
+<div class="g3"><div class="cc"><div class="ct">Link type</div><div class="hbr"><span>Followed links</span><span class="hb"><span style="--w:72%;background:#1D4ED8"></span></span><span class="hv">72%</span></div><div class="hbr"><span>Nofollow links</span><span class="hb"><span style="--w:28%;background:#1D4ED8"></span></span><span class="hv">28%</span></div></div><div class="cc"><div class="ct">Where links come from</div><div class="hbr"><span>Local directories</span><span class="hb"><span style="--w:31%;background:#14B8A6"></span></span><span class="hv">31%</span></div><div class="hbr"><span>Community and chamber</span><span class="hb"><span style="--w:22%;background:#14B8A6"></span></span><span class="hv">22%</span></div><div class="hbr"><span>Blogs</span><span class="hb"><span style="--w:19%;background:#14B8A6"></span></span><span class="hv">19%</span></div><div class="hbr"><span>News</span><span class="hb"><span style="--w:11%;background:#14B8A6"></span></span><span class="hv">11%</span></div><div class="hbr"><span>Suppliers and other</span><span class="hb"><span style="--w:17%;background:#14B8A6"></span></span><span class="hv">17%</span></div></div><div class="cc"><div class="ct">Link risk</div><div class="hbr"><span>Low risk</span><span class="hb"><span style="--w:95%;background:#00a878"></span></span><span class="hv">95%</span></div><div class="hbr"><span>Medium risk</span><span class="hb"><span style="--w:4%;background:#00a878"></span></span><span class="hv">4%</span></div><div class="hbr"><span>High risk</span><span class="hb"><span style="--w:1%;background:#00a878"></span></span><span class="hv">1%</span></div></div></div></section>
+<section class="section" id="s7"><div class="sh"><span class="eb">07 / Local</span><h2>Local SEO</h2><span class="rule"></span></div><p>The Business Profile (the listing that appears on Google Maps and in local results) was viewed 4,060 times, up 11.5%. Patients called 74 times, asked for directions 118 times and clicked through to the website 203 times. Six new reviews arrived, bringing the total to 87 at an average of 4.8 stars, and we replied to all six.</p>
+<div class="cards"><div class="mc"><div class="lab">Profile views</div><div class="val"><span data-count="4060" data-dec="0" data-pre="" data-suf="">4,060</span></div><div><span class="dp up">&#9650; +11.5%</span></div><div class="sub">Search 2,940 and Maps 1,120</div></div><div class="mc"><div class="lab">Calls</div><div class="val"><span data-count="74" data-dec="0" data-pre="" data-suf="">74</span></div><div><span class="dp up">&#9650; +17.5%</span></div><div class="sub">63 last month</div></div><div class="mc"><div class="lab">Direction requests</div><div class="val"><span data-count="118" data-dec="0" data-pre="" data-suf="">118</span></div><div><span class="dp up">&#9650; +13.5%</span></div><div class="sub">104 last month</div></div><div class="mc"><div class="lab">Website clicks</div><div class="val"><span data-count="203" data-dec="0" data-pre="" data-suf="">203</span></div><div><span class="dp up">&#9650; +12.2%</span></div><div class="sub">181 last month</div></div></div>
+<div class="cc"><div class="ct">Patient actions <span class="lg"><i style="background:#1D4ED8"></i>October <i style="background:#c3cddd"></i>September</span></div><svg viewBox="0 0 640 198" style="direction:ltr;unicode-bidi:embed" role="img" aria-label="Patient actions from the Business Profile, October compared with September" class="chart wide"><title>Patient actions from the Business Profile, October compared with September</title>
+<text class="lb" x="140" y="61">Website clicks</text><rect class="bar" x="150" y="41" width="329.9" height="14" rx="4" fill="#1D4ED8"/><rect class="fade" x="487.9" y="39" width="31.1" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="503.4" y="51.5">203</text><rect class="bar" x="150" y="61" width="294.1" height="14" rx="4" fill="#c3cddd"/><rect class="fade" x="452.1" y="59" width="31.1" height="18" rx="5" fill="#5b6b88"/><text class="pt fade" x="467.7" y="71.5">181</text>
+<text class="lb" x="140" y="107">Directions</text><rect class="bar" x="150" y="87" width="191.8" height="14" rx="4" fill="#1D4ED8"/><rect class="fade" x="349.8" y="85" width="31.1" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="365.3" y="97.5">118</text><rect class="bar" x="150" y="107" width="169" height="14" rx="4" fill="#c3cddd"/><rect class="fade" x="327" y="105" width="31.1" height="18" rx="5" fill="#5b6b88"/><text class="pt fade" x="342.6" y="117.5">104</text>
+<text class="lb" x="140" y="153">Calls</text><rect class="bar" x="150" y="133" width="120.2" height="14" rx="4" fill="#1D4ED8"/><rect class="fade" x="278.2" y="131" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt fade" x="290.9" y="143.5">74</text><rect class="bar" x="150" y="153" width="102.4" height="14" rx="4" fill="#c3cddd"/><rect class="fade" x="260.4" y="151" width="25.4" height="18" rx="5" fill="#5b6b88"/><text class="pt fade" x="273.1" y="163.5">63</text></svg></div>
+<h3>Searches that found the Business Profile</h3><p class="note">Searches are sorted into branded and discovery by whether they include the practice name. Only terms above Google's reporting threshold are shown.</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Search term</th><th class="r">Impressions</th><th>Type</th></tr></thead><tbody><tr><td>dentist</td><td class="r">612</td><td>Discovery</td></tr><tr><td>dentist near me</td><td class="r">548</td><td>Discovery</td></tr><tr><td>brightside dental</td><td class="r">331</td><td>Branded</td></tr><tr><td>south austin dentist</td><td class="r">244</td><td>Discovery</td></tr><tr><td>teeth whitening</td><td class="r">197</td><td>Discovery</td></tr><tr><td>emergency dentist</td><td class="r">176</td><td>Discovery</td></tr><tr><td>cosmetic dentist</td><td class="r">131</td><td>Discovery</td></tr><tr><td>invisalign</td><td class="r">98</td><td>Discovery</td></tr></tbody></table></div>
+<p>Discovery searches, where people did not know the practice name, made up 86% of the searches shown.</p>
+<h3>Reviews</h3>
+<div class="tw"><table class="tbl"><thead><tr><th>Measure</th><th class="r">October 2026</th><th class="r">September 2026</th><th class="r">Change</th></tr></thead><tbody><tr><td>Total Google reviews</td><td class="r">87</td><td class="r">81</td><td class="r"><span class="dp up">&#9650; +6</span></td></tr><tr><td>New reviews this month</td><td class="r">6</td><td class="r">5</td><td class="r"><span class="dp up">&#9650; +1</span></td></tr><tr><td>Average rating</td><td class="r">4.8</td><td class="r">4.8</td><td class="r"><span class="dp flat">0.0</span></td></tr><tr><td>Reviews replied to</td><td class="r">6 of 6</td><td class="r">5 of 5</td><td class="r"><span class="dp flat">All answered</span></td></tr></tbody></table></div>
+<ul><li>Patients praised gentle care, short waits and clear explanations of treatment.</li><li>One 3 star review mentioned a parking delay. We replied the same day and passed the note to the front desk.</li></ul></section>
+<section class="section" id="s8"><div class="sh"><span class="eb">08 / Index</span><h2>Index &amp; Sitemap Health</h2><span class="rule"></span></div><p>The sitemap (the list of pages we ask Google to read) holds 41 pages, with no errors and 2 warnings. Both warnings point to old blog addresses that now redirect, and we will tidy them up in November.</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Sitemap</th><th class="r">Pages submitted</th><th class="r">Errors</th><th class="r">Warnings</th><th>Status</th></tr></thead><tbody><tr><td>page-sitemap.xml</td><td class="r">19</td><td class="r">0</td><td class="r">0</td><td>Read successfully</td></tr><tr><td>post-sitemap.xml</td><td class="r">22</td><td class="r">0</td><td class="r">2</td><td>Read, 2 warnings</td></tr><tr class="hl"><td>All sitemaps</td><td class="r">41</td><td class="r">0</td><td class="r">2</td><td>No errors</td></tr></tbody></table></div>
+<div class="cards"><div class="mc"><div class="lab">Pages indexed by Google</div><div class="val"><span class="na">N/A</span></div></div></div>
+<p>Pages indexed by Google: Not available this month.</p></section>
+<section class="section" id="s9"><div class="sh"><span class="eb">09 / Competitors</span><h2>Competitor Snapshot</h2><span class="rule"></span></div><p>Capital City Dental Group gained the most ground, adding 24 keywords and a new sedation dentistry page. That page overlaps with the nervous patient question where the practice lost visibility in AI answers this month. Zilker Dental Studio gained 18 keywords after publishing an Invisalign page. Barton Springs Family Dental lost 9 keywords and published nothing new.</p>
+<div class="tw"><table class="tbl"><thead><tr><th>Business</th><th class="r">Domain Rank</th><th class="r">Ranked keywords</th><th class="r">Change this month</th><th>New content</th></tr></thead><tbody><tr class="hl"><td>Brightside Dental</td><td class="r">21</td><td class="r">214</td><td class="r"><span class="dp up">&#9650; +18</span></td><td>4 new pieces</td></tr><tr><td>Capital City Dental Group</td><td class="r">41</td><td class="r">612</td><td class="r"><span class="dp up">&#9650; +24</span></td><td>5 new pages, including sedation dentistry</td></tr><tr><td>Zilker Dental Studio</td><td class="r">29</td><td class="r">247</td><td class="r"><span class="dp up">&#9650; +18</span></td><td>3 new pages, including Invisalign</td></tr><tr><td>South Austin Smiles</td><td class="r">34</td><td class="r">388</td><td class="r"><span class="dp up">&#9650; +11</span></td><td>2 new pages</td></tr><tr><td>Barton Springs Family Dental</td><td class="r">27</td><td class="r">196</td><td class="r"><span class="dp down">&#9660; -9</span></td><td>No new content</td></tr></tbody></table></div>
+<div class="cc"><div class="ct">Domain Rank compared</div><div class="hbr"><span>Capital City Dental Group</span><span class="hb"><span style="--w:91.1%;background:#b4bfd3"></span></span><span class="hv">41</span></div><div class="hbr"><span>South Austin Smiles</span><span class="hb"><span style="--w:75.6%;background:#b4bfd3"></span></span><span class="hv">34</span></div><div class="hbr"><span>Zilker Dental Studio</span><span class="hb"><span style="--w:64.4%;background:#b4bfd3"></span></span><span class="hv">29</span></div><div class="hbr"><span>Barton Springs Family Dental</span><span class="hb"><span style="--w:60%;background:#b4bfd3"></span></span><span class="hv">27</span></div><div class="hbr"><span>Brightside Dental</span><span class="hb"><span style="--w:46.7%;background:#1D4ED8"></span></span><span class="hv">21</span></div></div></section>
+<section class="section" id="s10"><div class="sh"><span class="eb">10 / Work</span><h2>Work Completed</h2><span class="rule"></span></div><p>Everything below went live in October and was checked on the site.</p>
+<div class="wl"><div class="wi"><div class="ic">📝</div><div><div class="wt">New page: Same-Day Crowns in South Austin</div><div class="wd">Explains the one-visit crown process, what affects the cost and who is a good fit.</div><div class="wu"><span class="tag">Content</span> /services/same-day-crowns</div></div></div><div class="wi"><div class="ic">👶</div><div><div class="wt">New page: Pediatric Dentistry in South Austin</div><div class="wd">Covers first visits, check-ups and how the team keeps children comfortable.</div><div class="wu"><span class="tag">Content</span> /services/pediatric-dentistry</div></div></div><div class="wi"><div class="ic">🚑</div><div><div class="wt">New guide: What to Do in a Dental Emergency</div><div class="wd">A step-by-step guide for broken teeth, lost fillings and sudden pain, with when to call.</div><div class="wu"><span class="tag">Content</span> /blog/dental-emergency-guide</div></div></div><div class="wi"><div class="ic">💬</div><div><div class="wt">New guide: How Much Do Dental Implants Cost in Austin?</div><div class="wd">Plain-language breakdown of what drives implant pricing and what to ask at a consultation.</div><div class="wu"><span class="tag">Content</span> /blog/dental-implant-cost-austin</div></div></div><div class="wi"><div class="ic">✨</div><div><div class="wt">Refreshed page: Teeth Whitening</div><div class="wd">Rewrote the opening copy and added six patient questions with answers.</div><div class="wu"><span class="tag">Content</span> /services/teeth-whitening</div></div></div><div class="wi"><div class="ic">🏷️</div><div><div class="wt">Rewrote titles and descriptions on 6 pages</div><div class="wd">These pages were seen often in search but clicked rarely. The new wording is clearer and names the neighbourhood.</div><div class="wu"><span class="tag">On-page</span> Sitewide</div></div></div><div class="wi"><div class="ic">🔗</div><div><div class="wt">Added 9 internal links from blog posts to service pages</div><div class="wd">Helps visitors and Google find the pages that book appointments.</div><div class="wu"><span class="tag">On-page</span> Sitewide</div></div></div><div class="wi"><div class="ic">🧩</div><div><div class="wt">Added question markup to 3 service pages</div><div class="wd">Whitening, implants and Invisalign pages now describe their questions and answers in a form search engines can read.</div><div class="wu"><span class="tag">Technical</span> /services/</div></div></div><div class="wi"><div class="ic">🖼️</div><div><div class="wt">Compressed 24 images on service pages</div><div class="wd">Page weight on those pages fell by about 38%, so they load faster on phones.</div><div class="wu"><span class="tag">Technical</span> /services/</div></div></div><div class="wi"><div class="ic">🔧</div><div><div class="wt">Fixed 2 broken internal links and 1 redirect chain</div><div class="wd">Visitors and search engines now reach the right page in one step.</div><div class="wu"><span class="tag">Technical</span> Sitewide</div></div></div><div class="wi"><div class="ic">📍</div><div><div class="wt">Updated the Business Profile</div><div class="wd">Added 8 new photos and published 4 posts about whitening, emergency visits and new patient hours.</div><div class="wu"><span class="tag">Local</span> Google Business Profile</div></div></div><div class="wi"><div class="ic">⭐</div><div><div class="wt">Replied to 6 new Google reviews</div><div class="wd">Every new review received a personal reply within two working days.</div><div class="wu"><span class="tag">Local</span> Google Business Profile</div></div></div><div class="wi"><div class="ic">🤝</div><div><div class="wt">Earned 7 new referring domains</div><div class="wd">3 local directories, 2 community pages, 1 dental supplier listing and 1 local news mention.</div><div class="wu"><span class="tag">Links</span> Off-site</div></div></div></div></section>
+<section class="section" id="s11"><div class="sh"><span class="eb">11 / Priorities</span><h2>Priorities for Next Month</h2><span class="rule"></span></div><p>These seven items are planned for November, in order of expected impact.</p>
+<div class="pl"><div class="pi"><div class="pn">1</div><div class="ic">📝</div><div class="pb2"><div class="wt">Publish an Invisalign versus braces comparison page</div><div class="wd">Targets the most searched term on the list, where the site sits at position 12.</div><div class="wu"><span class="tag">Content</span></div></div><span class="own system">System</span></div><div class="pi"><div class="pn">2</div><div class="ic">⚡</div><div class="pb2"><div class="wt">Speed up the homepage on mobile</div><div class="wd">Oversized images and one slow script are the main causes. A faster page helps every ranking.</div><div class="wu"><span class="tag">Technical</span></div></div><span class="own agency">Agency</span></div><div class="pi"><div class="pn">3</div><div class="ic">🚑</div><div class="pb2"><div class="wt">Refresh the emergency dentist page</div><div class="wd">The page slipped from position 7 to 9. Add opening hours detail, a clear phone prompt and fresh questions.</div><div class="wu"><span class="tag">On-page</span></div></div><span class="own system">System</span></div><div class="pi"><div class="pn">4</div><div class="ic">💬</div><div class="pb2"><div class="wt">Expand the sedation dentistry page</div><div class="wd">Answers the nervous patient question where the practice was not named by AI assistants this month.</div><div class="wu"><span class="tag">Content</span></div></div><span class="own system">System</span></div><div class="pi"><div class="pn">5</div><div class="ic">🤝</div><div class="pb2"><div class="wt">Build 5 more local links</div><div class="wd">Aim for community events, local suppliers and neighbourhood groups.</div><div class="wu"><span class="tag">Links</span></div></div><span class="own agency">Agency</span></div><div class="pi"><div class="pn">6</div><div class="ic">⭐</div><div class="pb2"><div class="wt">Ask patients for reviews after their visits</div><div class="wd">A short thank-you message with a review link. The goal is 8 new reviews.</div><div class="wu"><span class="tag">Local</span></div></div><span class="own client">Client</span></div><div class="pi"><div class="pn">7</div><div class="ic">📷</div><div class="pb2"><div class="wt">Send photos of the new treatment room</div><div class="wd">Real photos for the About and Our Team pages build trust and give us fresh material.</div><div class="wu"><span class="tag">Content</span></div></div><span class="own client">Client</span></div></div></section>
+<section class="section" id="s12"><div class="sh"><span class="eb">12 / KPIs</span><h2>Cumulative KPI Tracker</h2><span class="rule"></span></div><p>The full six month record, shown in two tables that both start with the month. October is the current month. N/A means there is no earlier month to compare with.</p>
+<div class="tw"><table class="tbl kpi"><thead><tr><th>Month</th><th class="r">Sessions</th><th class="r">MoM</th><th class="r">GSC clicks</th><th class="r">Impressions</th><th class="r">Avg position</th></tr></thead><tbody><tr><td>May 2026 (baseline)</td><td class="r">352</td><td class="r">N/A</td><td class="r">298</td><td class="r">11,240</td><td class="r">19.8</td></tr><tr><td>Jun 2026</td><td class="r">389</td><td class="r">+10.5%</td><td class="r">331</td><td class="r">12,480</td><td class="r">18.6</td></tr><tr><td>Jul 2026</td><td class="r">431</td><td class="r">+10.8%</td><td class="r">372</td><td class="r">13,900</td><td class="r">17.2</td></tr><tr><td>Aug 2026</td><td class="r">418</td><td class="r">-3.0%</td><td class="r">351</td><td class="r">13,260</td><td class="r">17.9</td></tr><tr><td>Sep 2026</td><td class="r">502</td><td class="r">+20.1%</td><td class="r">441</td><td class="r">16,310</td><td class="r">15.1</td></tr><tr class="hl"><td>Oct 2026</td><td class="r">566</td><td class="r">+12.7%</td><td class="r">512</td><td class="r">18,940</td><td class="r">14.2</td></tr></tbody></table></div>
+<div class="tw"><table class="tbl kpi"><thead><tr><th>Month</th><th class="r">DR</th><th class="r">Ref. domains</th><th class="r">Keywords top 10</th><th class="r">Ext. links</th><th>Package</th></tr></thead><tbody><tr><td>May 2026 (baseline)</td><td class="r">14</td><td class="r">31</td><td class="r">17</td><td class="r">241</td><td>Growth</td></tr><tr><td>Jun 2026</td><td class="r">16</td><td class="r">36</td><td class="r">22</td><td class="r">262</td><td>Growth</td></tr><tr><td>Jul 2026</td><td class="r">17</td><td class="r">41</td><td class="r">29</td><td class="r">291</td><td>Growth</td></tr><tr><td>Aug 2026</td><td class="r">17</td><td class="r">44</td><td class="r">27</td><td class="r">318</td><td>Growth</td></tr><tr><td>Sep 2026</td><td class="r">19</td><td class="r">54</td><td class="r">38</td><td class="r">382</td><td>Growth</td></tr><tr class="hl"><td>Oct 2026</td><td class="r">21</td><td class="r">59</td><td class="r">46</td><td class="r">389</td><td>Growth</td></tr></tbody></table></div>
+<div class="cc"><div class="ct">Keywords in the top 10, by month</div><svg viewBox="0 0 640 250" style="direction:ltr;unicode-bidi:embed" role="img" aria-label="Keywords in the top 10 by month" class="chart wide"><title>Keywords in the top 10 by month</title>
+<rect class="barv" x="45" y="161.9" width="50" height="58.1" rx="5" fill="#1D4ED8"/><g class="fade"><line class="cn" x1="70" y1="153.9" x2="70" y2="160.9" stroke="#1D4ED8"/><rect x="57.3" y="135.9" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="70" y="148.4">17</text></g><text class="ax m" x="70" y="238">May</text>
+<rect class="barv" x="145" y="144.8" width="50" height="75.2" rx="5" fill="#1D4ED8"/><g class="fade"><line class="cn" x1="170" y1="136.8" x2="170" y2="143.8" stroke="#1D4ED8"/><rect x="157.3" y="118.8" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="170" y="131.3">22</text></g><text class="ax m" x="170" y="238">Jun</text>
+<rect class="barv" x="245" y="120.9" width="50" height="99.1" rx="5" fill="#1D4ED8"/><g class="fade"><line class="cn" x1="270" y1="112.9" x2="270" y2="119.9" stroke="#1D4ED8"/><rect x="257.3" y="94.9" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="270" y="107.4">29</text></g><text class="ax m" x="270" y="238">Jul</text>
+<rect class="barv" x="345" y="127.8" width="50" height="92.2" rx="5" fill="#1D4ED8"/><g class="fade"><line class="cn" x1="370" y1="119.8" x2="370" y2="126.8" stroke="#1D4ED8"/><rect x="357.3" y="101.8" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="370" y="114.3">27</text></g><text class="ax m" x="370" y="238">Aug</text>
+<rect class="barv" x="445" y="90.2" width="50" height="129.8" rx="5" fill="#1D4ED8"/><g class="fade"><line class="cn" x1="470" y1="82.2" x2="470" y2="89.2" stroke="#1D4ED8"/><rect x="457.3" y="64.2" width="25.4" height="18" rx="5" fill="#1D4ED8"/><text class="pt" x="470" y="76.7">38</text></g><text class="ax m" x="470" y="238">Sep</text>
+<rect class="barv" x="545" y="62.9" width="50" height="157.1" rx="5" fill="#00a878"/><g class="fade"><line class="cn" x1="570" y1="54.9" x2="570" y2="61.9" stroke="#00a878"/><rect x="557.3" y="36.9" width="25.4" height="18" rx="5" fill="#00a878"/><text class="pt" x="570" y="49.4">46</text></g><text class="ax m" x="570" y="238">Oct</text>
+<line class="gl" x1="20" y1="220" x2="620" y2="220"/></svg></div></section>
+</main>
+<footer><div class="fi"><div class="fa">Demo Agency</div><div>Plain-language SEO for local businesses</div>
+<div>SEO report for Brightside Dental &middot; October 2026 &middot; Month 6 &middot; Package: Growth</div>
+<div>Figures come from Google Analytics, Search Console, Business Profile and our SEO tools.</div>
+<div class="fs">Sample report. Fictional client, made-up data.</div></div></footer>
+<script>
+(function () {
+  var secs = [].slice.call(document.querySelectorAll('.section'));
+  var cover = document.querySelector('.cover');
+  function fmt(v, dec, pre, suf) {
+    return pre + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+  }
+  function countUp(root) {
+    [].slice.call(root.querySelectorAll('[data-count]')).forEach(function (el) {
+      if (el.dataset.done) return;
+      el.dataset.done = '1';
+      var end = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+      var t0 = null, dur = 1200;
+      function step(t) {
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(end * e, dec, pre, suf);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = fmt(end, dec, pre, suf);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function showAll() {
+    secs.forEach(function (s) { s.classList.add('in'); });
+    cover.classList.add('in');
+    [].slice.call(document.querySelectorAll('[data-count]')).forEach(function (el) {
+      el.textContent = fmt(parseFloat(el.dataset.count), +el.dataset.dec || 0, el.dataset.pre || '', el.dataset.suf || '');
+      el.dataset.done = '1';
+    });
+  }
+  if (!('IntersectionObserver' in window)) {
+    showAll();
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          countUp(e.target);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    secs.forEach(function (s) { io.observe(s); });
+    requestAnimationFrame(function () {
+      cover.classList.add('in');
+      countUp(cover);
+    });
+    var strip = document.querySelector('.strip');
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          countUp(e.target);
+          io2.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    if (strip) io2.observe(strip);
+  }
+  window.addEventListener('beforeprint', showAll);
+  var bar = document.getElementById('progress');
+  var links = [].slice.call(document.querySelectorAll('.nav a'));
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? Math.min(window.scrollY / h * 100, 100) : 0) + '%';
+    var cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top < 120) cur = s.id; });
+    links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
+
+</main>
