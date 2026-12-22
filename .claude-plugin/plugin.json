@@ -3,9 +3,27 @@
   "displayName": "Ranktiva SEO Playbook",
   "version": "1.0.1",
   "description": "Runs the monthly SEO, GEO & AEO work for your client websites in Claude: research, audit, strategy, content, website changes and a white-label report. You approve at fixed points. The full playbook is free.",
-  "author": { "name": "Ranktiva by Izzy Seri", "email": "support@ranktiva.com", "url": "https://ranktiva.com" },
+  "author": {
+    "name": "Ranktiva by Izzy Seri",
+    "email": "support@ranktiva.com",
+    "url": "https://ranktiva.com"
+  },
   "homepage": "https://ranktiva.com",
   "repository": "https://github.com/ranktiva/ranktiva-seo-playbook-plugin",
   "license": "PolyForm-Shield-1.0.0",
-  "keywords": ["seo", "geo", "aeo", "seo-automation", "agency", "white-label", "wordpress", "dataforseo"]
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://ranktiva.com/how-it-works/",
+  "supportUrl": "https://ranktiva.com/contact/",
+  "privacyPolicyUrl": "https://ranktiva.com/privacy/",
+  "termsOfServiceUrl": "https://ranktiva.com/terms/",
+  "keywords": [
+    "seo",
+    "geo",
+    "aeo",
+    "seo-automation",
+    "agency",
+    "white-label",
+    "wordpress",
+    "dataforseo"
+  ]
 }

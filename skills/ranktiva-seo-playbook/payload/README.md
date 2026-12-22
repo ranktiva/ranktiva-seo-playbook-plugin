@@ -99,7 +99,7 @@ or Word: a converted copy can break the playbook.
 | File | What it is |
 |---|---|
 | `README.md` | This file. |
-| `Setup and user guide.html` | Your reference guide: 51 short lessons. You don't need to read it first; open it with a double click when you want to look something up. |
+| `Setup and user guide.html` | Your reference guide: 51 short lessons, for when you want to look something up. If it isn't in your folder, get it with the free sign-up at ranktiva.com/free. |
 | `OPERATOR-REFERENCE-CARD.md` | One page: the phrases you type, every gate and its resume phrase, the schedules. |
 | `WHY-IT-WORKS-THIS-WAY.md` | The reasoning behind the design. |
 | `capability-map.md` | What the playbook does for you, what you finish, and what stays manual. |

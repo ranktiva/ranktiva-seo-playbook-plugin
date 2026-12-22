@@ -164,3 +164,20 @@ AFTER:
 ~~~~~~text
 - The Claude desktop app on a paid Claude plan, using the newest Sonnet model, and Google Drive for desktop.
 ~~~~~~
+
+## CHANGE uc-1.0.1-09
+layer: core
+op: replace
+file: README.md
+section: ## Folder map
+protected: no
+new_keys: none
+reason: Says where to get the guide, because the plugin does not include it.
+BEFORE:
+~~~~~~text
+| `Setup and user guide.html` | Your reference guide: 51 short lessons. You don't need to read it first; open it with a double click when you want to look something up. |
+~~~~~~
+AFTER:
+~~~~~~text
+| `Setup and user guide.html` | Your reference guide: 51 short lessons, for when you want to look something up. If it isn't in your folder, get it with the free sign-up at ranktiva.com/free. |
+~~~~~~
