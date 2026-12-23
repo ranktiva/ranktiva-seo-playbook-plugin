@@ -1,7 +1,7 @@
 # playbook-change-task.md
 ### Ranktiva SEO Playbook — Claude Task File
 ### Playbook Change — every edit to the playbook, from any source
-### Version: Base v1.0
+### Version: Base v1.1.1
 
 > **This file is the only way the playbook is changed.** Your own requests, the dash-rule switch,
 > accepted intel findings, new overlays and language packs, and official update packs all come through
@@ -27,7 +27,10 @@
 2. **Never delete.** Not a file, not a backup, not a log row. Anything that must go is moved by the tool
    into `_backups/` (or, for playbook maintainers, into `_working/`).
 3. **One change at a time.** Show the summary, get the approval, apply, report the result, then move to
-   the next change. **Two exceptions, where one approval covers one change file:**
+   the next change. **Three exceptions, where one approval covers one change file:**
+   - **Official update packs:** one short summary and one approval cover every change in the pack that is READY, the
+     final check, and the automatic undo if something fails. Only a change that meets the operator's own change, or
+     touches protected text, is decided on its own (STEP U3 and U4).
    - **Guided setup:** a `START-HERE.md` stage may put all of that stage's settings into one change file,
      show one summary table of every change in it, and get one approval that covers that file. Each
      block is still checked, applied, verified and logged on its own.
@@ -60,7 +63,8 @@
    "The playbook change tool is not available, so no change was made. Restore `tools/playbook_tool.py`
    from your original playbook download and try again." Do not fall back to hand edits.
 9. **Plain language first.** The operator sees what changes and why in everyday words before any
-   technical text. Exact before and after text is always shown too.
+   technical text. Exact before and after text is always shown too. For an official update pack it is shown when the
+   operator asks for it.
 10. **Changes while a month is running.** A change may be made at any time. It takes effect from the next step that
    reads the changed file; a step a client has already passed this month is not re-run. Before approval, list the
    clients whose cycle for this month has started and is not finished (`clients/<domain>/cycle-log.md` and the
@@ -187,22 +191,33 @@ After the last change, run `verify` and report the result in one line.
 Run `check <pack.md>` (without `--id`; this also records the starting state for the final check).
 If any change is INVALID → stop: "This update pack has a defect, so nothing was installed," and report it.
 
-Show an overview:
+Show a short summary in plain words. Don't list the single changes:
 
-> **Update pack <version>** · <summary>
-> | # | Change | Layer | File | What it does | Status |
-> |---|---|---|---|---|---|
-> | 1 | uc-…-01 | Core | packages.md | <plain words> | Ready |
-> | 2 | uc-…-02 | Core | sop3-task.md | <plain words> | ⚠️ Changes a safety gate |
-> | 3 | uc-…-03 | Core | sop5-task.md | <plain words> | Conflict: you customised this section |
->
-> I'll take them one at a time. Changes to safety gates are shown together at the end, and you decide on
-> them as one set.
+> **Update <version> is ready.** <what is new for the operator, in 2 to 4 short sentences, from the pack's summary and
+> its CHANGELOG entry>
+> **Good to know:** <every new cost, and everything the operator has to do differently; leave this line out if there is nothing>
+> **Clients in the middle of a month:** <the list from rule 10; leave this line out if there are none>
+> Your own changes and your client files are kept. You can undo the whole update at any time: type **Roll back update pack <version>**.
+> **Install it?** To see every change first, type **show me the changes**.
 
-### STEP U3 — Non-protected changes, in pack order
-- **READY** → STEP 3 summary → approval → `apply`. If the operator says skip:
-  `skip <pack.md> --id <ID> --reason "<their words>" --approved-by "<their reply>"`.
-- **ALREADY-APPLIED** → `apply` (it only logs it) and move on.
+Add one line only when it applies: "<n> change(s) meet text you changed yourself. I'll ask you about those separately."
+or "This update also changes a safety gate. I'll show you that part separately."
+
+**show me the changes** → show the table (number, file, what it does, status) and the exact text of any change the
+operator asks about. Then ask "Install it?" again.
+
+**Several packs waiting:** show one summary for all of them and ask once. Install them oldest first. Each pack still gets
+its own dry run and its own final check.
+
+### STEP U3 — One yes installs the pack
+- **Yes** → `apply` every READY and ALREADY-APPLIED change in pack order, with that reply as `--approved-by`. Don't ask
+  again between the changes, and don't report each one: one line of progress is enough.
+- **No** → install nothing.
+- **The operator wants to leave a change out** →
+  `skip <pack.md> --id <ID> --reason "<their words>" --approved-by "<their reply>"`, then install the rest.
+- **A change ends in FAILED-RESTORED, REFUSED or INVALID** → stop. Undo the changes of this pack that were already applied
+  (`rollback --pack <version>`, with the same reply) and say: "The update stopped, so I undid all of it. Your playbook is
+  as it was before." Then say which change failed.
 - **CONFLICT** → show the official change (its reason, BEFORE and AFTER) next to the operator's current text
   (the `check` output prints it). Explain the difference in plain words. Draft an adapted change that brings
   in the official improvement while keeping their customisation: `_changes/<ID>-a.md` with
@@ -228,4 +243,4 @@ Run `finish <pack.md> --approved-by "<operator's reply that started the install>
   "The pack failed its final safety check, so every change from it was undone. Your playbook is as it was
   before the install." Report the failing items.
 
-*playbook-change-task.md — Ranktiva SEO Playbook — Base v1.0*
+*playbook-change-task.md — Ranktiva SEO Playbook — Base v1.1.1*

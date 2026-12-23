@@ -1,4 +1,4 @@
-80063848af1819edf53ae4ba434ff474  CHANGELOG.md
+80b64d3cfed7dcf93a01cb554aa0a3a3  CHANGELOG.md
 23f187208d4540dda4e6a321716335bc  LICENSE.md
 8d9c9849ea0db6b2affea9d218cd9d33  OPERATOR-REFERENCE-CARD.md
 6be96bc8570b27fd29e55809ea686c28  README.md
@@ -41,8 +41,8 @@ a3dd02a5d92fce061219862a9aa3fc33  overlays/_template/overlay.md
 4d51e4e216ea6cf763c0ae9f6f31e823  overlays/local-service/README.md
 373230e2037fec0ed0f43935b7552e40  overlays/local-service/overlay.md
 f7cbe7776067e6acbe3dc4241ee9af12  packages.md
-911aea51a68faf7f659708e5af19d09f  playbook-change-task.md
-817c7d348f1e396ec5613eea1e3d857b  playbook-changes-log.md
+f2a425b1093cc87a43b61803db8ba12c  playbook-change-task.md
+3eeed84dae1c5c48d71eb17e95688c26  playbook-changes-log.md
 f1cae953fca214ed03ef0a18c4208b1a  protected-sections.md
 555962db92045eeb46e13664392aa1f2  pulse-check-task.md
 29f37b171f25c8dd2c8b5951fd18d6c8  report-design.md

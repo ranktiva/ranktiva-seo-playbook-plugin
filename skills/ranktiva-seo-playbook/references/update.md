@@ -15,11 +15,14 @@ them, so the user's own changes, client files and history are kept.
 2. For each one, if the folder's `update-packs/` does not already contain that pack folder, copy the pack
    folder into the folder's `update-packs/` (same copy rules as `install.md` section 2: copy as files,
    never by typing; never overwrite). Check each copied file's MD5 against the plugin's copy.
-3. Tell the user which release(s) are ready to install, with each pack's one-line `summary:`.
-4. Hand over to the playbook: for each pack, oldest first, run the user's own phrase
-   **Install update pack <version>** exactly as `playbook-change-task.md` in the folder says. That task
-   shows the changes, asks for approval, backs up, applies, verifies and logs. Do not apply a pack any
-   other way.
+3. Tell the user in 2 to 4 short sentences what is new in all waiting releases together, name every new cost, say that
+   their own changes and client files are kept and that the update can be undone, and ask once: "Install it?" If they
+   type **show me the changes**, show the list first and ask again.
+4. On yes, hand over to the playbook: for each pack, oldest first, follow `playbook-change-task.md` in the folder
+   (check, back up, apply, verify, log, finish). The user's yes is the approval for every change with the status READY.
+   Don't ask again for each change, also when the folder still holds an older `playbook-change-task.md` that takes the
+   changes one at a time. Ask separately only for a CONFLICT with the user's own change, and for changes to safety
+   gates, which need the exact words the task file gives. Do not apply a pack any other way.
 5. If a pack reports a conflict with the user's own change, follow `playbook-change-task.md` (it explains
    the choices). Never force a pack.
 

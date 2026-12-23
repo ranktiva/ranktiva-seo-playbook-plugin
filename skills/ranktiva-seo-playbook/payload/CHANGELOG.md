@@ -1,12 +1,20 @@
 # CHANGELOG.md
 ### Ranktiva SEO Playbook — Changelog
-### Version: Base v1.1.0
+### Version: Base v1.1.1
 
 > **What this file is.** What changed in each official release of the playbook, newest first. Your own
 > changes are not listed here: they are in `playbook-changes-log.md`, which also shows your current base
 > version and local revision.
 
 ---
+
+## 1.1.1 — December 2026
+
+- **One yes installs an update.** Claude tells you in a few sentences what is new and asks once. It asks more only when
+  the update meets text you changed yourself, or changes a safety gate. You can still see every change if you want to.
+- If anything fails during an update, Claude undoes the whole update by itself.
+- To install this version, Claude asks you to type `I confirm this changes a safety gate`, because the update rules are
+  protected text. No approval gate for your client work changed.
 
 ## 1.1.0 — December 2026
 
@@ -46,8 +54,8 @@ Official updates come as **update packs**, never as replacement files, so your o
 1. You receive a folder named `update-pack-<version>` with a `pack.md` inside. Put the whole folder into
    `update-packs/`.
 2. In your Claude project, type **Install update pack `<version>`**.
-3. Claude checks the whole pack first and shows you every change in plain words. You approve, skip or
-   adapt each one. A change that meets text you customised is shown next to your version, and Claude
+3. Claude checks the whole pack first, tells you in a few sentences what is new, and asks once whether to install it.
+   Only a change that meets text you customised gets its own question: Claude shows it next to your version and
    drafts an adapted change for you to approve, or you skip it.
 4. Changes to safety gates, if a pack has any, are shown together at the end and install only if you type
    exactly `I confirm this changes a safety gate`.
@@ -101,4 +109,4 @@ The first release of the Ranktiva SEO Playbook.
 - **Documentation:** this changelog, `README.md`, `OPERATOR-REFERENCE-CARD.md`,
   `WHY-IT-WORKS-THIS-WAY.md`, `capability-map.md` and `LICENSE.md`.
 
-*CHANGELOG.md — Ranktiva SEO Playbook — Base v1.1.0*
+*CHANGELOG.md — Ranktiva SEO Playbook — Base v1.1.1*

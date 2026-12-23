@@ -33,7 +33,7 @@ Compute the MD5 of every copied file as it now sits in the user's folder (with a
 computer if you have one; otherwise read the files back into your workspace with a file tool and hash
 them there) and compare with `MANIFEST.md5`.
 
-- **All 65 match:** say "The playbook is installed (65 files, Base v1.1.0). The files listed under Outputs in this chat are the playbook you just installed; your folder holds the real copies." Say it once. Then continue with SKILL.md, Step 2C.
+- **All 65 match:** say "The playbook is installed (65 files, Base v1.1.1). The files listed under Outputs in this chat are the playbook you just installed; your folder holds the real copies." Say it once. Then continue with SKILL.md, Step 2C.
 - **Any file missing or different:** copy that file again once and check again. If it still fails, stop
   and list the files that failed; tell the user nothing else was changed and that they can try again in a
   new chat or download the playbook from ranktiva.com/free instead.

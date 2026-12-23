@@ -55,7 +55,7 @@ You pay these services directly, at their own prices.
 
 ## Updates
 
-When a new version is out, type **Update my playbook**. You see each change and approve it. Your own changes and client files are kept.
+When a new version is out, type **Update my playbook**. Claude tells you what is new and asks once whether to install it. Your own changes and client files are kept, and you can undo the update.
 
 ## Help
 
