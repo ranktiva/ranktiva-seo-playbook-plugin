@@ -1,12 +1,24 @@
 # CHANGELOG.md
 ### Ranktiva SEO Playbook — Changelog
-### Version: Base v1.0.1
+### Version: Base v1.1.0
 
 > **What this file is.** What changed in each official release of the playbook, newest first. Your own
 > changes are not listed here: they are in `playbook-changes-log.md`, which also shows your current base
 > version and local revision.
 
 ---
+
+## 1.1.0 — December 2026
+
+- **New monthly report design,** and three new parts: the client's own results by month, what changed and why (with a
+  step chart), and AI search as its own section. Every section of the old report is still there.
+- **AI traffic:** clicks from Google's AI answers (Search Console) and visits from AI assistants such as ChatGPT (Google
+  Analytics), collected every month, shown apart and never counted twice.
+- The report has no scripts and loads nothing from the web, so it shows complete in email and phone previews.
+- The KPI tracker fills Leads and has two new columns, AI Clicks and AI Visits.
+- One new paid step: the rankings of up to three competitors, about $0.07 per client per month.
+- Before a report is saved, Claude lists every exception from the instructions and waits for your yes or no.
+- No approval gate changed.
 
 ## 1.0.1 — December 2026
 
@@ -89,4 +101,4 @@ The first release of the Ranktiva SEO Playbook.
 - **Documentation:** this changelog, `README.md`, `OPERATOR-REFERENCE-CARD.md`,
   `WHY-IT-WORKS-THIS-WAY.md`, `capability-map.md` and `LICENSE.md`.
 
-*CHANGELOG.md — Ranktiva SEO Playbook — Base v1.0.1*
+*CHANGELOG.md — Ranktiva SEO Playbook — Base v1.1.0*

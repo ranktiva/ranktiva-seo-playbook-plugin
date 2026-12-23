@@ -1,7 +1,7 @@
 {
   "name": "ranktiva-seo-playbook",
   "displayName": "Ranktiva SEO Playbook",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Runs the monthly SEO, GEO & AEO work for your client websites in Claude: research, audit, strategy, content, website changes and a white-label report. You approve at fixed points. The full playbook is free.",
   "author": {
     "name": "Ranktiva by Izzy Seri",

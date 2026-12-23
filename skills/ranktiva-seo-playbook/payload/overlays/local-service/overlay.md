@@ -1,6 +1,6 @@
 # overlay.md — Local / service business
 ### Ranktiva SEO Playbook — Site-type overlay `local-service`
-### Version: Base v1.0
+### Version: Base v1.1.0
 
 > **What this file is.** The site-type overlay for local and service businesses (clinics, practitioners,
 > trades, studios, firms with a physical location or service area). Each SOP reads one section of this
@@ -45,7 +45,7 @@ STEP 7 Local SEO Data (local pack visibility, local keyword rankings, GBP profil
 **Additions:** none in v1.0.
 
 ## H7-report  (SOP-7 — report KPIs)
-**Core coverage (stays in core, v1.0):** R4 GBP monthly pull; report Section 7 Local SEO (GBP actions, search terms, reviews), included only when `{{local_seo}}` = yes.
+**Core coverage (stays in core, v1.0):** R4 GBP monthly pull; report Section 11 Local SEO (GBP actions, search terms, reviews), included only when `{{local_seo}}` = yes.
 **Additions:** none in v1.0.
 
-*overlay.md — overlays/local-service — Ranktiva SEO Playbook — Base v1.0*
+*overlay.md — overlays/local-service — Ranktiva SEO Playbook — Base v1.1.0*

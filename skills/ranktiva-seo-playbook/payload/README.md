@@ -1,6 +1,6 @@
 # README.md
 ### Ranktiva SEO Playbook
-### Version: Base v1.0.1
+### Version: Base v1.1.0
 
 **Ranktiva SEO Playbook by Izzy Seri.** Free. https://ranktiva.com
 
@@ -62,6 +62,7 @@ or Word: a converted copy can break the playbook.
 | `setup-status.md` | Your setup progress (written by START-HERE). |
 | `master-runner.md` | The monthly run for one client: runs the SOPs in order and pauses at each gate. |
 | `sop1-task.md` … `sop7-task.md` | The seven SOPs: data collection, analytics, audit, strategy, content, execution, reporting. |
+| `report-design.md` | The design of the monthly client report: stylesheet, building blocks and chart rules. SOP-7 reads it. |
 | `onboarding-task.md` | Onboards a new client from the two forms. |
 | `pulse-check-task.md` | The weekly pulse check for each client. |
 | `weekly-intel-scan-task.md` | The weekly scan of your intel sources. |
@@ -165,4 +166,4 @@ resold or repackaged as a competing product. Keep this notice in every copy:
 
 Required Notice: Ranktiva SEO Playbook by Izzy Seri. Copyright Release Media Inc. (https://ranktiva.com)
 
-*README.md — Ranktiva SEO Playbook — Base v1.0.1*
+*README.md — Ranktiva SEO Playbook — Base v1.1.0*

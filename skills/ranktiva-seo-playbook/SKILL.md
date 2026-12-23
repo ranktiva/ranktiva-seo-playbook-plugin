@@ -5,7 +5,7 @@ description: Runs the Ranktiva SEO Playbook, an SEO, GEO & AEO framework for cli
 
 # Ranktiva SEO Playbook
 
-This plugin carries the full Ranktiva SEO Playbook (`payload/`, 64 files, Base v1.0.1). The playbook does
+This plugin carries the full Ranktiva SEO Playbook (`payload/`, 65 files, Base v1.1.0). The playbook does
 not run from inside the plugin. It runs from a folder on the user's computer that the user connects to
 this chat: on first use this skill copies the playbook into that folder once, and from then on the
 **files in that folder are the rules**. This skill only finds the folder, installs or updates the
@@ -44,7 +44,7 @@ playbook there, and hands over.
   it and starts the guided setup. Stop.
 
 **B. The folder has the playbook.** Read the line `- **Base version:** v…` in the folder's
-`playbook-changes-log.md` and compare it with this plugin's playbook version, **v1.0.1**. New installs already have this version, so a fresh install goes straight to **C**; the update steps below are for folders that hold an older version.
+`playbook-changes-log.md` and compare it with this plugin's playbook version, **v1.1.0**. New installs already have this version, so a fresh install goes straight to **C**; the update steps below are for folders that hold an older version.
 - Same version: go to **C**.
 - The plugin's version is newer:
   - If they typed **Update my playbook**: follow `references/update.md`.

@@ -1,6 +1,6 @@
 # connectors/windsor.md — Windsor.ai Adapter
 
-> Ranktiva SEO Playbook — Base v1.0
+> Ranktiva SEO Playbook — Base v1.1.0
 > Adapter for `{{google_data_connector}}` = `windsor`. Read with `connectors.md`.
 > Field IDs below were taken from Windsor's live field lists (`get_fields`) on 2026-10-04. Field IDs must always come from `get_fields`; if a field below is rejected, re-run `get_fields` for that connector and flag the change to the operator. Never guess a field name.
 
@@ -38,6 +38,9 @@ Windsor limits two things: **data sources** (platforms, e.g. GA4) and **accounts
 
 > Windsor defines an account as "one account ID inside a data source". Connecting a 4th platform (e.g.
 > Google Ads or Meta) needs a plan with more data sources. Windsor also offers a 30-day free trial with full features.
+> **After the trial:** Windsor's Free plan includes 1 account (seen on 22 December 2026). With more accounts connected,
+> Windsor pauses all reads until you choose a paid plan or disconnect accounts. If a reply says that reads are paused or
+> that the numbers are not real, nothing in it is data: stop, tell the operator, and write PENDING.
 
 ### A3. Before you connect: get access from the client
 
@@ -135,14 +138,24 @@ Common filter: organic traffic in GA4 = `[["session_default_channel_group", "eq"
 | **W4.4** By device | `devicecategory`, `sessions`, `conversions`, `session_conversion_rate` | last 90 days |
 | **W4.5** Trend | `year_month`, `conversions` | 12 full months |
 | **R2.1–R2.4** | `sessions`, `totalusers`, `engagement_rate`, `average_session_duration` | organic filter; one call each for report month, prior month, same month last year |
-| **R2.5** Channels | `session_default_channel_group`, `sessions` | report month |
+| **R2.5** Channels | `session_default_channel_group`, `sessions`, `conversions` | two calls: report month, prior month. For `conversions`, a separate call with the filter `[["event_name","eq","<primary key event>"]]` |
+| **R2.6** The client's result by month | `year_month`, `session_default_channel_group`, `conversions` | filter `[["event_name","eq","<primary key event>"]]`; the report month and the 12 months before it |
+| **R2.7** AI assistants by month | `year_month`, `sessions` | `[["session_default_channel_group","eq","AI Assistant"]]`; from May 2026 to the report month |
+| **R2.8** Organic sessions by month | `year_month`, `sessions` | organic filter; the report month and the 12 months before it |
 | **VG (GA4)** | `sessions` | organic filter; report month and prior month, fresh calls |
 | **PULSE-C2** | `sessions` | organic filter; last 7 complete days, then the 7 days before (two calls) |
 
 Notes:
 - In Windsor, `conversions` = GA4 **key events**. Per-event fields also exist in the form `conversions_<event_name>`; they are property-specific, so discover them with `get_fields` per client rather than hardcoding.
 - `engagement_rate`, `bounce_rate` and `session_conversion_rate` return as fractions (0.53 = 53%).
+- **Monthly series (`year_month`):** compare the report month in the series with the single-month total of the same field.
+  If they differ, pull the whole series again with one call per month (first and last day), as in the GSC notes.
 - Durations are in seconds.
+- `<primary key event>` = the event SOP-2 W4 marked as the client's main result in `ga4-conversions.md`. If none is marked, skip R2.6 and the `conversions` part of R2.5.
+  With several events in its `MAIN RESULT` line, make the pull for each event and add them up. A key event is counted only
+  from the day it was marked: an earlier month is NO DATA, not 0, and a month that is only partly covered is not compared.
+- **AI Assistant** is a default channel in GA4 since 13 May 2026. It holds visits from tools such as ChatGPT and Gemini. Earlier visits stay in their old channels, so there is no comparison with a month before June 2026. Some assistant visits arrive without a source and are not counted.
+- R2.6 to R2.8 were not yet run through Windsor when this version was written (December 2026). If one of them returns an error or an unknown field, write PENDING for that part and tell the operator. Never estimate.
 
 ### B3. GSC recipes (`searchconsole`)
 
@@ -161,14 +174,25 @@ Notes:
 | **W7.3** Near-zero clicks | same | `[["impressions","gt",100],"and",["clicks","lt",5]]` |
 | **W7.4** Position change | `page`, `position`, `impressions` | two calls: last 30 days; the 30 days before |
 | **W8-SITEMAPS** | `path`, `submitted`, `errors`, `warnings`, `last_downloaded`, `is_sitemaps_index` | Sitemaps table. **Never request or show `indexed`** (deprecated, unreliable) |
-| **R3.1** Overall | `clicks`, `impressions`, `ctr`, `position` | two calls: report month, prior month |
+| **R3.1** Overall | `clicks`, `impressions`, `ctr`, `position` | three calls: report month, prior month, same month last year |
+| **R3.1b** Trend | `year_month`, `clicks`, `impressions`, `ctr`, `position` | the report month and the 12 months before it |
 | **R3.2** Top queries | `query`, `clicks`, `impressions`, `ctr`, `position` | report month; prior-month call for position delta |
-| **R3.3** Top pages | `page`, `clicks`, `impressions`, `ctr`, `position` | report month |
+| **R3.3** Pages | `page`, `clicks`, `impressions`, `ctr`, `position` | two calls, all pages: report month, prior month |
+| **R3.5** Google's AI answers by month | `year_month`, `gen_ai_clicks`, `gen_ai_impressions` | `[["search_type","eq","web"]]`; from 18 May 2026 to the end of the report month |
+| **R3.6** Google's AI answers by page | `page`, `gen_ai_clicks`, `gen_ai_impressions` | same filter; two calls: report month, prior month |
+| **R3.7** Web clicks for the share | `clicks` | same filter; report month and prior month |
+| **W12-GENAI** AI answers, SOP-2 | as R3.5, and R3.6 for the last 90 days | same filter |
 | **R3.4** Sitemap health | as W8-SITEMAPS | current state |
 | **VG (GSC)** | `clicks`, `impressions`, `ctr`, `position` | report + prior month, fresh calls |
 
 Notes:
 - `ctr` returns as a fraction (0.031 = 3.1%).
+- **Monthly series: one call per month.** For W5.2, R3.1b and R3.5, leave out `year_month` and make one call for each
+  month, with that month's first and last day as `date_from` and `date_to`. The month grouping can count the first day of
+  a month in the month before (seen in December 2026), so its figures can differ from Google's own monthly totals.
+- **`gen_ai_*` fields** cover AI Overviews and AI Mode together, from 18 May 2026. Google gives no search terms and no position for them. Request them only with date, page, country, device or search type, never in one call with `clicks` or `impressions`. Without the search type filter they also hold Discover. These clicks are **already part of** the normal web clicks: never add them to the total.
+- **Account check (rule W-2):** for a domain property, Windsor returns the name without `sc-domain:`. `example.com` for
+  `sc-domain:example.com` is the same property. Any other difference is a mismatch, and the HARD STOP applies.
 - Row volume: Windsor's maximum query/page rows per pull is not yet verified against the 1,000-row Search Console UI limit (see Known gaps G-7). If a result has exactly 1,000 rows, note "result may be capped at 1,000 rows" in operator notes.
 
 ### B4. GBP recipes (`google_my_business`)
@@ -201,6 +225,9 @@ Notes:
 
 - Use `{{brand_terms}}` from `client-onboarding.md`: a comma-separated list of the business name, short names, the domain name without its extension, owner/practitioner name, and common misspellings.
 - A query is **branded** if it contains any brand term (case-insensitive, ignore spaces and hyphens). Everything else is **non-branded**.
+  When the client is known by a person's name, people also search for the surname alone. If it isn't in `{{brand_terms}}`,
+  ask the operator once whether to add it. It counts only as a whole word.
+  A brand term of three characters or fewer counts only as a whole word, never as part of a longer word.
 - Sum clicks (W6) or searchers (W10) for each group; label the result **"classified by brand-term match"**.
 - If `{{brand_terms}}` is blank: use `{{client_name}}` and the domain name without its extension, and note in operator notes "brand terms not set — default terms used".
 
@@ -212,7 +239,7 @@ These are expected, not errors. Handle each per `connectors.md` §4: internal fi
 
 | # | Gap | Affects | Handling |
 |---|---|---|---|
-| **G-1** | **No index coverage / URL Inspection.** Windsor cannot say whether Google has indexed a page or why not. Without it, a client `noindex` could stay hidden, so treat this gap seriously. | SOP-2 W8, SOP-7 R3 item 4 and report Section 8 | "Indexed: PENDING". W8 adds DataForSEO on-page indexability signals for priority pages (max 15) and Windsor sitemap health, both clearly labelled. Never show Windsor's deprecated `indexed` count |
+| **G-1** | **No index coverage / URL Inspection.** Windsor cannot say whether Google has indexed a page or why not. Without it, a client `noindex` could stay hidden, so treat this gap seriously. | SOP-2 W8, SOP-7 R3 item 4 and report Section 12 | "Indexed: PENDING". W8 adds DataForSEO on-page indexability signals for priority pages (max 15) and Windsor sitemap health, both clearly labelled. Never show Windsor's deprecated `indexed` count |
 | **G-2** | Generally thinner data than direct Google access (fewer GA4 and GSC dimensions/combinations; some cross-dimension pulls not available) | All GA4/GSC steps | Pull what the recipe lists; any field rejected → PENDING for that item, flag to operator |
 | **G-3** | GBP **discovery vs direct** search split not available | SOP-2 W9.2 | PENDING |
 | **G-4** | GBP **search terms by actions** not available (keywords carry searcher counts only) | SOP-2 W10.2 | PENDING |
@@ -226,4 +253,4 @@ These are expected, not errors. Handle each per `connectors.md` §4: internal fi
 
 ---
 
-*connectors/windsor.md — Ranktiva SEO Playbook — Base v1.0*
+*connectors/windsor.md — Ranktiva SEO Playbook — Base v1.1.0*

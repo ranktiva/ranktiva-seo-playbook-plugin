@@ -1,13 +1,13 @@
 # sop7-task.md
 ### Ranktiva SEO Playbook — Claude Task File
 ### SOP-7: Monthly SEO Reporting
-### Version: Base v1.0
+### Version: Base v1.1.0
 
 > Runs at the end of each month, after SOP-6 is complete.
 > 15 steps: A0 → R1 → CD → R2 → R3 → DD → R4 → AT → VG → R5 → LL → MS → R6a → R6b → R6c
 > Data sources: DataForSEO (R1, VG, and AT when the package has tracked AI questions); the Google-data connection in `connectors.md` (R2 GA4, R3 GSC, R4 GBP, VG); no data connection for all other steps.
 > Month 1 skip logic: R2, R3, DD, R4 all skipped when {{month_number}} = 1.
-> Output: one white-label HTML file (the font loads from the web with a system fallback). No .docx output. The HTML file is the deliverable and is sent as it is (the reader opens it in a browser); print it to PDF first only when the agency file's `{{agency_report_format}}` = `pdf`.
+> Output: one white-label HTML file (nothing loads from the web; it uses the reader's system font). No .docx output. The HTML file is the deliverable and is sent as it is (the reader opens it in a browser); print it to PDF first only when the agency file's `{{agency_report_format}}` = `pdf`.
 
 ---
 
@@ -105,7 +105,15 @@ Read `clients/{{domain}}/client-onboarding.md` and `clients/agencies/agency-{{ag
 - `{{prev_month_year}}` = the slug of the month before `{{month_year}}`, same format (e.g. `may-2026`)
 - `{{report_start_date}}` = first day of the report month (YYYY-MM-DD)
 - `{{report_end_date}}` = last day of the report month (YYYY-MM-DD)
-- `{{month_number}}` = months from `{{project_start_month}}` to the report month, + 1 (counted to the report month, not to today)
+- `{{month_number}}` = months from `{{project_start_month}}` to the report month, + 1 (counted to the report month, not to today). This is the only source: if another client file shows a different number, tell the operator and don't use it
+
+**SECOND RUN OF A MONTH (only when the operator asks for a finished month's report again).** The month is the one the
+operator names, although its cycle is no longer open.
+- First copy the report, the month's report folder, `kpi-tracker.md`, `execution-tracker.md` and `learnings-log.md` into
+  `sop7-reports/{{month_year}}/earlier-run-{{snapshot_date}}/`. Add `SECOND RUN STARTED — {{month_year}} — {{snapshot_date}}` to the cycle log.
+- In the trackers and the learnings log, update this month's row or entry. Never add a second one for the same month.
+- `{{month_number}}` stays the same, and no new cycle starts. The new report takes the normal file name.
+- At the end, add `SECOND RUN FINISHED — {{month_year}} — {{snapshot_date}}` to the cycle log.
 
 **Determine skip logic — hold for entire session:**
 
@@ -127,7 +135,7 @@ Ensure `clients/{{domain}}/sop7-reports/{{month_year}}/` exists. Create if neede
 Open `MASTER-CLIENT-STATUS.xlsx`. Update `{{domain}}` row:
 - Current Status: `SOP-7 in progress — {{report_month}}`
 
-Log: `SOP-7 started — {{domain}} — {{report_month}} — Month {{month_number}}`
+Log in `clients/{{domain}}/cycle-log.md`: `SOP-7 started — {{domain}} — {{report_month}} — Month {{month_number}}`
 
 
 **OVERLAY HOOK `H7-report` (site type — report KPIs):** if `{{site_type}}` ≠ `none`, read section `H7-report` of `overlays/{{site_type}}/overlay.md` now and apply its additions at the steps it names. Additions are additive only: they never override a gate, HARD STOP, data-integrity rule, white-label rule, package limit or language-pack rule. An empty section means nothing to add. `{{site_type}}` ≠ `none` and the overlay file missing → HARD STOP.
@@ -146,12 +154,13 @@ Domain: {{domain}}
 Report month: {{report_month}}
 Check date: {{snapshot_date}}
 
-Task: search the web for confirmed Google algorithm updates in the past 30 days.
+Task: search the web for Google algorithm updates that were confirmed or still rolling out between
+{{report_start_date}} and {{snapshot_date}}.
 
-1. Search for confirmed Google algorithm updates in the past 30 days.
+1. Search for confirmed Google algorithm updates in that period.
 2. List any confirmed updates: name, date confirmed, and reported impact areas.
 3. If no confirmed updates: output exactly:
-   "No confirmed algorithm updates in the past 30 days — proceed to R1"
+   "No confirmed algorithm updates since {{report_start_date}} — proceed to R1"
 4. If updates found: output details and add:
    ALGORITHM CONTEXT — check whether ranking or traffic drops in R1–R3 data
    align with this update date. If they do, add a context note to the monthly
@@ -162,7 +171,7 @@ Output format:
 
 **Updates found:** Yes / No
 
-### Confirmed Updates (past 30 days)
+### Confirmed Updates (since {{report_start_date}})
 | Update name | Date confirmed | Reported impact areas |
 |---|---|---|
 [rows, or "None confirmed"]
@@ -212,6 +221,7 @@ CALL 1 — Domain overview (DATAFORSEO_LABS):
   dataforseo_labs/google/domain_rank_overview/live
   target: {{domain}}, location_code: {{location_code}}, language_code: {{language_code}}
   retrieve: metrics.organic.etv (save as Estimated organic traffic (ETV)), metrics.organic.count (save as Total organic keywords). No DR in this endpoint — DR comes from CALL 2 rank.
+  A successful reply without items means the tool lists no searches for this site: write 0 organic keywords and 0 ETV. PENDING is only for a failed call.
 
 CALL 2 — Backlink overview (BACKLINKS):
   backlinks/summary/live (tool: backlinks_summary) — target: {{domain}}
@@ -249,10 +259,13 @@ CALL 4 — Referring domain detail (BACKLINKS):
   backlinks/referring_domains/live — target: {{domain}} (same parameters as SOP-1 STEP 4 CALL 1)
   limit: 100 (paginate with offset if total_count > 100, up to {{pkg.referring_domains_cap}} domains in total), order_by: backlinks desc. If total_count is higher than the cap, record the true total_count and label the list "top {{pkg.referring_domains_cap}} by backlinks"
   retrieve: domain, rank, backlinks, first_seen, backlinks_spam_score, referring_pages; record total_count as the true referring-domain total
+  NEW LINKING WEBSITES THIS MONTH = the domains in this list with first_seen from {{report_start_date}} to {{report_end_date}}. When total_count is higher than the cap, write NO DATA instead: the list is not complete.
 
 CALL 5 — New and lost velocity (BACKLINKS):
   backlinks/bulk_new_lost_referring_domains/live — targets: [{{domain}}]
+  date_from: {{report_start_date}} (the count runs to today: always name both dates beside it)
   retrieve: new_referring_domains count, lost_referring_domains count
+  A count that is missing from the reply is NO DATA, never 0.
 
 CALL 6 — Spam check (BACKLINKS):
   backlinks/bulk_spam_score/live — targets: [referring domains from CALL 4]
@@ -273,8 +286,19 @@ CALL 7 — Historical rank overview (DATAFORSEO_LABS, primary connection per the
   retrieve the monthly series of rank distribution (pos_1, pos_2_3, pos_4_10, …) + etv + is_new/is_up/is_down/is_lost for every available month; record how many months are available (verified ~6 for a thin/new site, up to 12+ for an established one). Feeds the momentum YoY/baseline check (STEP 10).
   SKIPPED-MONTH RECOVERY: if the prior month's r1-keywords-snapshot is missing because a month was skipped (per master-runner SKIPPED/MISSED MONTH handling), recover that month's rank distribution + ETV from this series for the delta rather than leaving it uncomputed — label it "recovered from historical_rank_overview," never fabricated. If the month is absent from the series too, write "— (prior month not run — no comparison)".
 
+SECTION 8 — COMPETITOR RANKINGS
+CALL 8 — for up to 3 competitors (first the ones in {{known_competitors}}, then the SOP-1 competitor list):
+  dataforseo_labs/google/ranked_keywords/live, target: the competitor's domain, same location_code and language_code,
+  limit: 100, order_by: ["ranked_serp_element.serp_item.etv,desc"]. Save keyword and position per competitor.
+  No competitor known: write "SECTION 8: no competitors set" and tell the operator.
+  STEP 3 compares this section with SECTION 8 of last month's r1-dfso-monthly.md. The first month has nothing to compare
+  with: it is the starting point, and STEP 3 says so.
+
 Return in exact markdown format as specified in SOP-7.
 ```
+
+Save every figure a later step uses: the full monthly series of SECTION 7 and every breakdown of links included. A figure
+from our SEO tools that is not in `r1-dfso-monthly.md` can't go in the report. Write the date of this pull at the top.
 
 **Save two files:**
 - `sop7-reports/{{month_year}}/r1-dfso-monthly.md`
@@ -296,8 +320,8 @@ Domain: {{domain}} | Report month: {{report_month}}
 
 Attached: r1-dfso-monthly.md (this month) and execution-tracker.md (previous data).
 
-1. Compare current competitor keyword rankings in r1-dfso-monthly.md against
-   last month's competitor data stored in execution-tracker.md.
+1. Compare the competitor rankings in SECTION 8 of r1-dfso-monthly.md with SECTION 8 of last month's
+   r1-dfso-monthly.md. No earlier SECTION 8: write "First month of competitor data: the comparison starts next month".
 2. Flag any competitor that gained 5 or more positions on a target keyword
    the client is actively pursuing.
 3. Flag any competitor that appears to have published new content in the
@@ -348,13 +372,23 @@ Client runs paid ads: {{paid_ads}}
 Using the GA4 source in `connectors.md` (recipe R2; GA4 property {{ga4_property_id}}), retrieve (apply DATA INTEGRITY RULES M1–M3 — every comparison month is its
 own live pull; never a remembered or back-solved figure):
 1. Organic sessions: report month vs prior month vs same month last year
-2. Organic users: report month vs prior month
-3. Engagement rate: report month vs prior month
-4. Average session duration: report month vs prior month
-5. Sessions by channel for report month:
-   Always include: Organic Search, Direct, Referral, Social, Other.
+2. Organic users: report month vs prior month vs same month last year
+3. Engagement rate: report month vs prior month vs same month last year
+4. Average session duration: report month vs prior month vs same month last year
+5. Sessions by channel, report month and prior month, with the client's main result per channel
+   (the primary key event, when SOP-2 marked one):
+   Always include: Organic Search, Direct, Referral, Social, AI Assistant, Other.
    If {{paid_ads}} = yes: include Paid Search.
-   If GA4 reports an AI Overviews channel with data: include it.
+6. The client's main result by month, the report month and the 12 months before it: from Organic Search
+   and from everything else. No primary key event in ga4-conversions.md → write "NOT SET: no primary key
+   event" and add to the operator notes that marking one adds the Your Results section to the report.
+7. Visits from AI assistants by month (channel AI Assistant), from May 2026.
+8. Organic sessions by month, the report month and the 12 months before it.
+
+ZERO OR NO DATA: first pull the property's total sessions by month. In a month where the property has
+sessions, a channel without a row had 0: write 0. This also holds for AI Assistant, in full months from
+June 2026. Write NO DATA only for a month without any sessions in the property, or before its data began.
+Save every month of every series, not only the latest figures: the report may use only what is in this file.
 
 Return in exact markdown format as specified in SOP-7.
 ```
@@ -388,14 +422,31 @@ Using the GSC source in `connectors.md` (recipe R3; property {{gsc_site_url}}), 
    TWO separate live queries this run; compute each MoM delta from those two live values only —
    never against an assumed or remembered prior figure. Label CTR as CTR and clicks as clicks;
    never report CTR (or any ratio) as a growth or delta figure.
+   Also pull the same month last year (a third live query) and the 13-month trend (recipe R3.1b).
 2. Top 10 queries by clicks:
    query | clicks | impressions | CTR | avg position | position delta vs prior month
    Leave Search Volume column blank — R6a cross-references from r1-keywords-snapshot.
+   Then, from the full query list of both months:
+   a) Clicks from searches with the client's name and from all others ({{brand_terms}}, as in recipe W6.5).
+   b) CLOSEST TO MORE CLICKS: up to 8 searches without the client's name, average position 8 to 15, sorted
+      by impressions. Never estimate the clicks they could bring. List every search that qualifies, up to the 8: none is left
+      out by judgment.
 3. Top 10 pages by organic clicks:
-   page URL | clicks | impressions | CTR | avg position
+   page URL | clicks | change vs prior month | impressions | CTR | avg position | position change
+   Then WHAT CHANGED, from the full page list of both months: the 4 or 5 pages with the biggest change in
+   clicks, and one line "All other pages". Prior month + every line = report month, exactly. If the page
+   list does not add up to the total in item 1, add a line "Not listed by page" with the difference.
 4. Sitemap health (recipe R3.4): for each sitemap — submitted URLs, errors, warnings.
    List any errors or warnings flagged. Write "Indexed pages: PENDING — not available on
    this connection". Never report a connection-supplied "indexed" count (deprecated).
+   The submitted figure can include pictures and videos, not only pages. Never compare it with a number of
+   pages, and never make a finding or a job from that difference.
+5. Google's AI answers (recipes R3.5 to R3.7): clicks and impressions by month since 18 May 2026; clicks and
+   impressions by page, report month and prior month; the share of web clicks that came from AI answers.
+   These clicks are already inside the total in item 1. Never add them to it. No data → write NO DATA, never 0.
+SAVE: every month of every series, and clicks, impressions and average place in both months for every page and search
+the report can name. The report may use only what is in this file.
+EQUAL FIGURES in any list: the one with more impressions comes first, then alphabetical order.
 
 Return in exact markdown format as specified in SOP-7.
 ```
@@ -545,6 +596,10 @@ delta is claimed) — each an INDEPENDENT query, not a reread of the R-files:
   5. DR + total organic keywords                 — DataForSEO Labs
   6. Total backlinks / referring domains         — DataForSEO Backlinks
   7. GBP profile actions (if local_seo = yes)    — GBP (connectors.md)
+  8. The client's main result (report + prior month), if a primary key event is set (GA4, connectors.md)
+  9. Clicks from Google's AI answers and visits from AI assistants (report + prior month), where R2 and R3 have data
+ 10. Every monthly series that becomes a chart (R2 items 6 to 8, R3 items 1 and 5): the report month, the prior month and
+     two months from the middle of the series
 
 **Assertions — tolerance = ±2% or ±1 whole unit, whichever is larger:**
   A1 Each headline value in R1–R4 MUST match its independent re-pull within tolerance.
@@ -609,8 +664,14 @@ Rules:
    in publish-log.md count.
 3. Never list a deliverable absent from the execution record; never omit one present in it.
 4. An item still OPEN in `open-items.md` is reported as pending/not-delivered, never delivered.
+   A line you changed to `DEFERRED to <month> — <reason> — approved by the operator on <date>` is not OPEN. It doesn't stop
+   the report, and it is never shown as delivered. Only the operator can approve a deferral.
 5. Add genuine off-site work not captured by SOP-6 ONLY where you have a concrete record; label
    its source.
+6. Work that can't be seen on a page (a server setting, a redirect, a sitemap) counts as `live-verified` only with a
+   recorded check, such as the redirect's result. Without one it stays `published-live`: "Done by our team".
+7. The check must be later than the last change to the same item. After a later change, check it again. Without a new
+   check it counts as `published-live`.
 
 **⛔ HARD STOP — missing/incomplete execution record.** If `sop6-execution/{{month_year}}/` is
 absent or empty, or `publish-log.md` is missing, or `open-items.md` still has unresolved OPEN
@@ -651,12 +712,19 @@ Add a new row for {{report_month}} using these sources:
                connection; never fill it from sitemap figures or any other source
   Ext. Links from r1-dfso-monthly.md Section 6 (Total Backlinks)
   CWV leave blank (—)
-  Leads leave blank (—) unless GA4 conversion data present
+  Leads from r2-ga4-monthly.md item 6 (the client's main result, all channels, this month); blank (—) when no
+               primary key event is set
+  AI Clicks from r3-gsc-monthly.md item 5 (this month); blank (—) when there is no data
+  AI Visits from r2-ga4-monthly.md item 7 (this month); blank (—) when there is no data
+               If the table has no AI Clicks and AI Visits columns yet, add both before Package and write — in
+               the earlier rows. This is the only change ever made to earlier rows.
+Use the tracker's own column names. Sessions = Organic Traffic, KW Top 10 = Keywords Top10, Ext. Links =
+Backlinks. Fill Keywords Top3 and Top20 and ETV from r1 as well. The tracker has no MoM column: leave the MoM out.
   Package carry forward from most recent row
 
 Return the complete updated kpi-tracker.md table with ALL rows — Baseline,
 all previous months, and the new {{report_month}} row.
-Do not remove or modify any existing rows.
+Do not remove or modify any existing rows. The one exception is a second run of the same month: update that month's row.
 Format as a clean markdown table.
 ```
 
@@ -721,6 +789,8 @@ Output the new entry text only — not the full learnings-log.md file.
 - `sop7-reports/{{month_year}}/r2-ga4-monthly.md`
 - `sop7-reports/{{month_year}}/cd-competitor-delta-{{month_year}}.md`
 - `sop7-reports/{{month_year}}/dd-content-decay-{{month_year}}.md`
+- `sop7-reports/{{month_year}}/work-log-final.md`
+- `clients/{{domain}}/sop6-execution/{{month_year}}/open-items.md`
 - `clients/{{domain}}/BASELINE-SNAPSHOT.md`
 
 ```
@@ -733,10 +803,13 @@ Assess three inputs and calculate the momentum score.
 
 1. Keyword ranking trend: are target keywords moving up, flat, or down?
    (from r1-dfso-monthly.md)
+   If the pull date in r1 is more than 7 days after {{report_end_date}}, don't use those rankings for the status. Use
+   the average place and the impressions in r3-gsc-monthly.md, report month against prior month, and say so in the line.
 2. Organic traffic trend: up, flat, or down vs previous month?
    (from r2-ga4-monthly.md — if DATA PENDING Month 1, score as FLAT)
 3. Content delivery: was this month's planned content delivered in full,
-   partially, or not delivered? (infer from CD and DD files)
+   partially, or not delivered? (compare work-log-final.md with this month's approved content plan and
+   open-items.md; no plan on file: judge by the work log and the open items, and say so)
 
 Scoring logic:
   ON TRACK: two or more inputs positive, none significantly negative
@@ -843,7 +916,7 @@ domain, URLs, and tool names in their original form.
 
 == REPORT MODE ==========================================================
 If {{month_number}} = 1: write every section in the KICKOFF REPORT list below.
-If {{month_number}} > 1: write every section in the STANDARD MONTHLY REPORT list below (Section 7 only when {{local_seo}} = yes).
+If {{month_number}} > 1: write every section in the STANDARD MONTHLY REPORT list below (Section 11 only when {{local_seo}} = yes).
 The two lists below are the authority for which sections exist and how many. No section count is fixed anywhere else.
 
 Output each section using this exact format:
@@ -867,21 +940,44 @@ populated with real data from attached files. No placeholder brackets. No meta-c
 
 == STANDARD MONTHLY REPORT (month_number > 1) ===========================
 ## SECTION 1 — Cover: write only: COVER — auto-generated by R6b
-## SECTION 2 — {{label.exec_summary_heading}} (4 sentences: traffic + keyword highlight + work item + next focus)
-## SECTION 3 — Organic Traffic (sessions/users table with MoM + YoY, channel breakdown)
-## SECTION 4 — Search Performance (clicks/impressions/CTR/pos table, top 10 queries + pages)
-   Cross-reference Search Volume from r1-keywords-snapshot; where it is not found, write {{label.not_available_short}} in the cell (never a dash).
+## SECTION 2 — {{label.exec_summary_heading}} (4 sentences: result or traffic + keyword highlight + work item + next focus; then three cards: what went well, what needs attention, what we do next; then the numbers strip)
+## SECTION 3 — Your Results (the client's main result by month, from search and from everything else; table by source: visits, change, results, share of visits that led to one. Leave the section out when r2 says NOT SET)
+## SECTION 4 — Organic Traffic (sessions, users, engagement rate and average session duration with MoM + YoY; organic sessions by month; channel breakdown)
+   If a standing rule in client-onboarding.md excludes a part of the report for this client, follow it, leave out that part only, and name it in the operator notes.
+## SECTION 5 — Search Performance (clicks/impressions/CTR/pos table with MoM + YoY, and a trend for each)
    Include algorithm context note from a0 file if ALGORITHM CONTEXT flag is present.
+## SECTION 6 — What Changed, and Why (the WHAT CHANGED lines from r3 as a step chart from last month to this month; then a reason for each big step, with its evidence, and how sure we are: clear, likely or not known yet)
+   A reason needs evidence from this month's files: a page we changed (work-log-final.md), a place gained or lost, more or fewer impressions, a new link, a competitor's new page, a confirmed algorithm update. "Clear" only when nothing else explains it. Never invent a reason: "not known yet" is a good answer.
+   Credit a page only with the clicks Search Console lists for that same address. An average place with fewer than 100 impressions in either month can't support "clear" or "likely".
+## SECTION 7 — Pages and Searches (top 10 queries + top 10 pages, each with its change; searches with the client's name counted apart)
+   Cross-reference Search Volume from r1-keywords-snapshot; where it is not found, write {{label.not_available_short}} in the cell (never a dash).
+## SECTION 8 — Keyword Rankings (distribution as bars, this month against last month, + milestones + movers + new in top 20 + closest to more clicks)
+   The closest-to-more-clicks table uses Search Console averages. Say so under it, because the other tables use rankings from our SEO tools.
+   Rankings and link figures from our SEO tools are a snapshot: name the date once in Sections 8 and 10 ("as of 2 December").
+## SECTION 9 — AI Search
+   Two figures first, always apart, never added together: (A) clicks from Google's AI answers, from r3 item 5: by month, by page, and as a share of Google clicks. They are already part of the clicks in Section 5: say so. (B) visits from AI assistants, from r2 item 7: by month, with the results they brought. Say that some visits arrive without a source and are not counted. No comparison with a month before the data began (Google's AI answers: 18 May 2026; AI assistants: 13 May 2026).
    AI VISIBILITY (Google AI Overview) — from ai-visibility.md: report the client's AI-Overview presence as its own sub-block, each part labelled as AI-answer visibility, NOT website traffic: (1) mention footprint (domain mentions + AI-search-volume); (2) top cited source domains in AI Overviews (client + competitors); (3) AI-Overview citation presence (how many ranking terms trigger an AI Overview, and on how many the client is cited); (4) {{label.ai_tracked_heading}} — from the AT file, per question: the question, mentioned in X of N test runs, named first in Y of N, change vs last month and vs the baseline, the competitors named most often; then the line {{label.ai_tracked_varies_note}} If the AT file has a MODEL CHANGED line, say in one plain sentence that the AI model behind these answers changed this month, so this month is not directly comparable with earlier months (do not name model versions). Omit part (4) entirely if the AT file is NOT APPLICABLE. Report per-surface — do NOT roll it into one composite score. Parts (1) to (3) report ONLY the Google AI Overview surface. ChatGPT appears ONLY as part (4), from the AT file; the chat_gpt LLM Mentions data in ai-visibility.md stays internal and is never reported. If ai-visibility.md is PENDING or empty, write {{label.not_available}} for parts (1) to (3).
-## SECTION 5 — Keyword Rankings (distribution table + milestones + movers + new in top 20)
-## SECTION 6 — Domain Authority and Backlinks (DR + ETV tables + referring domains)
-## SECTION 7 — Local SEO (INCLUDE only if {{local_seo}} = yes — GBP actions + search terms + reviews)
-## SECTION 8 — Index & Sitemap Health (sitemap submitted / errors / warnings table + 1 paragraph summary; indexed pages shown only as {{label.not_available}})
-## SECTION 9 — Competitor Snapshot (from cd-competitor-delta — ranking gains + content activity)
-## SECTION 10 — Work Completed (from work-log-final.md ONLY — execution-record-verified per
-   STEP 8 Part A; do not add, infer, or re-caption any delivered item not present there)
-## SECTION 11 — Priorities for Next Month (5–7 items, category labels, package-aware)
-## SECTION 12 — Cumulative KPI Tracker (the kpi-tracker.md table, with the columns CLIENT-FACING TABLES below allows; the current month is the last row and R6b highlights it; write no marker text in the row)
+## SECTION 10 — Domain Authority and Backlinks (DR + ETV tables + referring domains)
+   DR and ETV are always shown as tables. Tiles can be added, but never replace a table.
+## SECTION 11 — Local SEO (INCLUDE only if {{local_seo}} = yes — GBP actions + search terms + reviews)
+## SECTION 12 — Index & Sitemap Health (sitemap submitted / errors / warnings table + 1 paragraph summary; indexed pages shown only as {{label.not_available}})
+## SECTION 13 — Competitor Snapshot (from cd-competitor-delta — ranking gains + content activity)
+## SECTION 14 — Work Completed (from work-log-final.md ONLY — execution-record-verified per
+   STEP 8 Part A; do not add, infer, or re-caption any delivered item not present there). Each item carries a label: "Checked on the site" for `live-verified`, "Done by our team" for `published-live`. Anything we need from the client goes in its own box, with a date. When no date was agreed, ask the operator; without an answer, leave the date out and say so in the operator notes. Say what a job is meant to do; state an outcome only when this month's data shows it.
+## SECTION 15 — Priorities for Next Month (5–7 items, category labels, package-aware; each with its reason from this report)
+## SECTION 16 — Cumulative KPI Tracker (the kpi-tracker.md table, with the columns CLIENT-FACING TABLES below allows; the current month is the last row and R6b highlights it; write no marker text in the row)
+   Every row of the tracker is shown, the Baseline row included, also when all its cells are empty: an empty cell reads {{label.not_available_short}}.
+
+== HEADINGS THAT SAY SOMETHING ==========================================
+Under each section title, write one finding line: a short sentence with a fact from this month, such as
+"Search brought 38 of your 56 quote requests". It must be true, and clear without reading the section.
+Recalculate every figure in a sentence from the data files, above all sums of a few rows, and count items in
+the data, not in the draft.
+
+== SMALL NUMBERS ========================================================
+Give a percentage change only when the earlier figure is 100 or more. Below that, give the two counts
+("34, from 17 in October"). From 0, never a percentage. Words such as "doubled" or "tripled" follow the same rule. When impressions were below 100 in either month,
+the average place may stand in a table, but not in a finding line and not as a success.
 
 == LANGUAGE =============================================================
 If {{report_language}} = en: all narrative in English.
@@ -896,6 +992,8 @@ If any file, section or single item is missing or PENDING, write for it only the
 (from the {{report_language}} pack; in English: "Not available this month."). Never explain why, never
 promise when, and never name a data connection, vendor, tool, API or MCP. The reason goes in
 the operator notes and system-improvement-log only.
+Write that line at most once per section: name the missing parts together in it. A section where everything is
+missing holds only its finding line and that one line.
 A missing value is never shown as a dash of any kind. In running text it reads {{label.not_available}}. In a
 table cell, a card or a tile it reads the short label {{label.not_available_short}} (in English: "N/A").
 Internal markers from the data files (a dash, PENDING, "not computed") are never copied into the draft.
@@ -906,8 +1004,8 @@ no bracketed remark after a number (for example "43 (41 main domains)": a second
 column or is left out), no internal marker, no sentence about how or when the data was pulled, no file name or step
 name. What you need to remember goes in the operator notes, not in the draft.
 Columns: a table shows only the columns that hold at least one value in the rows shown. A column that is
-empty in every row is left out (in v1.0 that is usually Pages Indexed and CWV, and Leads when there is no
-conversion data).
+empty in every row is left out (usually Pages Indexed and CWV, Leads when no main result is set, and the AI
+columns when there is no data).
 Width: every table must fit a printed portrait page. If more than 8 columns remain, split the table into
 two tables that each repeat the first column (for the KPI tracker: the month).
 
@@ -936,39 +1034,24 @@ Save as: r6-draft.md
 
 **Connection:** No MCP. Reads r6-draft.md only.
 
-**Output format:** One `.html` file. The fonts load from the web (the @import in the DESIGN SPECIFICATION) with a system fallback, so the report still reads and prints correctly offline. Nothing else is loaded from outside the file. Opens in any browser. Printable to PDF via browser print dialog.
+**Output format:** One `.html` file. Nothing is loaded from outside the file: no web fonts, no scripts. So it shows complete in an email preview, on a phone and offline. Opens in any browser. Printable to PDF via browser print dialog.
 
 **Read before running:**
 - `sop7-reports/{{month_year}}/r6-draft.md`
 - `clients/{{domain}}/client-onboarding.md` (for `{{report_language}}` and `{{local_seo}}`)
 - `clients/agencies/{{agency_logo}}` (the logo file to embed; skip when `{{agency_logo}}` = `none`)
+- `report-design.md` (the stylesheet, the building blocks and the chart rules)
 
 ---
 
 ### R6b DESIGN SPECIFICATION
 
-**Theme:** Light. White card backgrounds (#ffffff), light grey page background (#f7f9fc), dark navy text (#1a2640).
+**`report-design.md` is the design.** Copy its stylesheet unchanged into the report's `<style>` element, never by
+retyping it. Then set only the brand colors at its top:
+- `--brand` = `#{{agency_primary_colour}}` and `--accent` = `#{{agency_secondary_colour}}` (stored without `#`).
+- `--on-brand` = `#ffffff`, or `#0d1526` when white text on the brand color has a contrast below 4.5 to 1 (light brand colors such as yellow, orange or light green). Calculate it, don't judge it by eye. For such a light color also set `--brand-ink` to `color-mix(in srgb,var(--brand) 40%,#0b1220)` and `--tile` to `var(--brand)`.
 
-**Typography:**
-- Google Fonts (loaded via @import): {{lang.report_body_font}} (body, from the {{report_language}} pack), Plus Jakarta Sans (headings + numbers), DM Mono (labels + monospace values)
-- Every font-family declaration ends with a system fallback stack, so the report still renders and prints to PDF offline: body `font-family: {{lang.report_font_stack}}`; headings `'Plus Jakarta Sans', Arial, Helvetica, sans-serif`; mono `'DM Mono', 'Courier New', monospace`.
-- {{lang.report_body_font}}: body text, narrative, tables
-- Plus Jakarta Sans: section titles, KPI values, cover headline
-- DM Mono: metric labels, tag pills, axis labels, monospaced values
-
-**Brand colors (use CSS variables):**
-```css
---brand: #{{agency_primary_colour}};    /* agency primary — from agency file, no # */
---accent: #{{agency_secondary_colour}}; /* agency secondary — from agency file, no # */
---green: #00a878;    /* positive delta */
---red: #e8304a;      /* negative delta */
---amber: #f5a623;    /* warning / neutral */
---navy: #0a1628;     /* cover background — neutral dark, NOT a brand colour (brand colours stay on --brand/--accent) */
-```
-
-**Text direction:**
-- `<html lang="{{lang.html_lang}}" dir="{{lang.text_direction}}">` from the {{report_language}} pack (en: `lang="en" dir="ltr"`).
-- Every `<svg>` tag must have `style="direction:ltr;unicode-bidi:embed"` so a right-to-left page can never flip chart axes (Rule 5).
+**Text direction:** `<html lang="{{lang.html_lang}}" dir="{{lang.text_direction}}">` from the {{report_language}} pack (en: `lang="en" dir="ltr"`). For a pack that needs its own font, put `{{lang.report_font_stack}}` first in `--head` and `--text`. Charts always run left to right (the stylesheet sets it).
 
 **White-label:** No {{provider_name}} branding anywhere in the output. Agency name = `{{agency_name}}`.
 
@@ -1000,6 +1083,7 @@ Goal: reports look the same month-to-month and client-to-client — layout only.
 ### R6b BUILD ARCHITECTURE — MULTI-PASS (MANDATORY)
 
 **This file is large. Build it in sequential passes. Do not attempt to generate the entire file in one pass — this causes truncation and broken output.**
+One script that puts the same passes together in this order is fine too. The full validation below stays.
 
 **Pass structure:**
 
@@ -1007,18 +1091,18 @@ Goal: reports look the same month-to-month and client-to-client — layout only.
 |---|---|---|
 | Pass 1 | `<!DOCTYPE html>` → end of `<style>` block | ~300 |
 | Pass 2 | Cover section + sticky nav bar | ~80 |
-| Pass 3 | Numbers strip + Momentum Score card (above Section 2: the status word and its three reasons, no gauge) + Section 2 ({{label.exec_summary_heading}}) | ~80 |
-| Pass 4 | Section 3 (Traffic / GA4) including channel bar chart SVG | ~100 |
-| Pass 5 | Section 4 (GSC: clicks line chart, impressions chart, CTR chart, top queries table, top pages table) | ~150 |
-| Pass 5 — AI Visibility | The Google AI Overview AI-Visibility sub-block inside the Search Performance section renders here IN FULL under Rules F2/F3 (no truncation, no condensation): all three parts (mention footprint; top cited source domains; AIO citation presence), plus part (4) tracked AI questions from the AT file when present (every question row), and every table row must appear. This is a headline feature — never drop it. | — |
-| Pass 6 | Section 5 (Keyword rankings: distribution bars, movers table) | ~100 |
-| Pass 7 | Section 5, continued (Ranking milestones: trophy cards + table) | ~60 |
-| Pass 8 | Section 6 (Domain authority: DR trend chart, backlink health bars) | ~100 |
-| Pass 9 | Section 7 (Local SEO / GBP — only if `{{local_seo}}` = yes) | ~80 |
-| Pass 10 | Section 8 (Index & Sitemap Health) + Section 9 (Competitor snapshot) | ~80 |
-| Pass 11 | Section 10 (Work completed) | ~80 |
-| Pass 12 | Section 11 (Priorities) + Section 12 (KPI tracker + growth chart) | ~120 |
-| Pass 13 | Footer + `<script>` block + closing `</body></html>` | ~80 |
+| Pass 3 | Momentum Score card (above Section 2: the status word and its three reasons, no gauge) + Section 2 ({{label.exec_summary_heading}}) with its numbers strip | ~80 |
+| Pass 4 | Section 3 (Your Results) + Section 4 (Traffic / GA4) | ~120 |
+| Pass 5 | Section 5 (Search performance: four trend charts) + Section 6 (What changed: step chart and reasons) | ~150 |
+| Pass 6 | Section 7 (Pages and searches: both tables) + Section 8 (Keyword rankings: distribution bars, milestones, movers, closest to more clicks) | ~160 |
+| Pass 7 | Section 9 (AI Search): the two AI figures with their charts and pages | ~80 |
+| Pass 7 — AI Visibility | The Google AI Overview AI-Visibility sub-block inside the AI Search section renders here IN FULL under Rules F2/F3 (no truncation, no condensation): all three parts (mention footprint; top cited source domains; AIO citation presence), plus part (4) tracked AI questions from the AT file when present (every question row), and every table row must appear. This is a headline feature — never drop it. | — |
+| Pass 8 | Section 10 (Domain authority: DR and ETV tables, backlink health bars; a DR trend chart only from the DR column of `kpi-tracker.md`, when it holds at least three months) | ~100 |
+| Pass 9 | Section 11 (Local SEO / GBP — only if `{{local_seo}}` = yes) | ~80 |
+| Pass 10 | Section 12 (Index & Sitemap Health) + Section 13 (Competitor snapshot) | ~80 |
+| Pass 11 | Section 14 (Work completed) | ~80 |
+| Pass 12 | Section 15 (Priorities) + Section 16 (KPI tracker + growth chart) | ~120 |
+| Pass 13 | Footer + closing `</body></html>` | ~40 |
 
 **Section numbers and names in this table are STEP 12's (the cover is Section 1).** If the two ever differ, STEP 12's list wins.
 
@@ -1032,88 +1116,26 @@ Goal: reports look the same month-to-month and client-to-client — layout only.
 
 ### R6b SVG CHART RULES (MANDATORY — prevents overlapping text)
 
-Every SVG chart must follow these rules without exception:
-
-**Rule 1 — Safe zone buffer:** Every SVG viewBox must have a minimum 35px top buffer between the top edge and the highest data point. This ensures floating labels never clip.
-
-**Rule 2 — Label pills, never bare text:** Every floating value label (data point annotation, bar value, line endpoint) must be rendered as a colored pill:
-```svg
-<rect x="..." y="..." width="..." height="18" rx="5" fill="[color]"/>
-<text x="..." y="..." font-size="9" fill="#fff" text-anchor="middle" font-family="DM Mono, monospace" font-weight="600">[value]</text>
-```
-Never place bare text directly adjacent to a chart element. The pill provides a guaranteed non-overlapping background.
-
-**Rule 3 — Connector lines:** When a label pill is offset from its data point, connect them with a dashed line:
-```svg
-<line x1="..." y1="[bottom of pill]" x2="..." y2="[data point y]" stroke="[color]" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
-```
-
-**Rule 4 — Horizontal bar labels:** For horizontal bar charts, place the value pill AFTER the bar end (right side for LTR, consistent positioning for all bars). Never place text at a dynamic position calculated from bar width — always use a fixed x offset from the bar's right edge with minimum spacing of 8px.
-
-**Rule 5 — LTR override on every SVG:** Every `<svg>` tag must include `style="direction:ltr;unicode-bidi:embed"` regardless of page direction.
-
-**Rule 6 — viewBox height calculation:** Before writing an SVG, calculate:
-- Chart area height (pixels)
-- Top buffer: minimum 35px
-- Bottom buffer for x-axis labels: minimum 25px
-- Total viewBox height = top buffer + chart area + bottom buffer
-Never use a viewBox that was copied from a template without recalculating for the actual data range.
+Follow the CHARTS part of `report-design.md` for every chart: scales, sizes, label places, and the step chart.
+Look at every chart once before saving: no label may touch another label, a line or the edge. A scale starts at
+zero, except the step chart, which says so under it.
 
 ---
 
 ### R6b COMPONENT SPECIFICATIONS
 
-**Progress bar (reading progress):**
-Fixed at top of page, 3px height, gradient from `--brand` to `--accent`. Fills as user scrolls.
+Use the building blocks in `report-design.md`. These rules stay as they were:
 
-**Cover section:**
-- Full-viewport dark navy background (`--navy`) with subtle grid overlay and radial gradient accents
-- Agency branding top-left. When `{{agency_logo}}` names a file: the logo, with the agency name beside or under it (Plus Jakarta Sans, bold, white). The logo is read from `clients/agencies/{{agency_logo}}` and embedded in the report file itself as a base64 data URI, so the report stays one file; never a link to the file. Give it the agency name as alt text and a height of no more than 48px. When `{{agency_logo}}` = `none`: the name as text is the only mark. Never an empty image box or a broken image
-- Confidential badge top-right (DM Mono, pill style)
-- Client name: large display text (Plus Jakarta Sans 800, white, clamp 3rem–5.5rem)
-- Domain below client name (DM Mono, brand color). If --brand has less than 4.5:1 contrast against --navy (#0a1628), render the domain line in white (#ffffff) instead.
-- Business niche / location below domain (light opacity white)
-- Momentum gauge: SVG semicircle gauge (red→amber→green gradient), needle pointing to current score. The needle has one fixed position for each STEP 10 status, on a scale of 0 to 100 read from the red end: ACT = 17, WATCH = 50, ON TRACK = 83 (the middle of the red, amber and green thirds). Never any other position, and no number is printed on the gauge. This is the only gauge in the report
-- Momentum narrative: 2 to 3 sentences built from the Keywords, Traffic and Content delivery lines of the ms-momentum-score file. Never its Recommended action line: that line is internal and appears nowhere in the report
-- KPI band: 5-tile grid at bottom of cover, dark background, showing: DR, organic keywords, GSC clicks, GSC impressions, avg CTR — each with delta pill
-
-**Sticky navigation bar:**
-- White background, blur backdrop, bottom border
-- Links to each section (DM Mono, uppercase, small)
-- Active section highlighted in brand color
-- Agency name right-aligned
-- Reading progress bar sits above nav
-
-**Numbers strip (below nav, above first section):**
-6-tile grid. Each tile: label (DM Mono), large number (Plus Jakarta Sans 800), delta text.
-Tiles: Top 3 keywords / Top 10 keywords / New backlinks this month / Content pieces published / Google reviews / Avg ranking.
-Top accent bar color alternates between brand colors.
-
-**Section headers:**
-Eyebrow label (DM Mono, small, brand color, pill background) + section title (Plus Jakarta Sans 800) + horizontal rule extending to right edge.
-
-**Metric cards:**
-White background, 1px border, subtle shadow, 3px top accent bar (gradient). Label (DM Mono), large value (Plus Jakarta Sans 800), delta pill (green/red/amber), sub-label (small muted text).
-
-**Delta pills:** Always inline-flex, DM Mono, 0.68rem; inside a table cell at phone width (390 px wide), at least 11px, the phone minimum for table text. Green background + text for positive, red for negative, grey for flat.
-
-**Data tables:**
-White background, light border, subtle alternating row shading. Header row: brand color background, white text, DM Mono 0.6rem uppercase. Current month row in KPI tracker: brand-light background, bold text. Print fit: body cells wrap their text (no `nowrap`, no sideways scrolling in print), and no table is wider than a printed portrait page; a table R6a split in two stays split. Phone fit (390 px wide): no table scrolls sideways, on the page or inside its own card; no word, number or label breaks in the middle (a URL or page path may wrap at a slash or a hyphen), so never `overflow-wrap: anywhere` or `word-break: break-all` on table cells; table headers may wrap onto two lines (three at most); on phones, table text is never smaller than 11px in body cells and 9px in header cells. If a table still does not fit, tighten the cell padding first, then shorten the header labels; never go below the minimum size.
-
-**Work completed list:**
-Each item: colored icon tile (emoji in brand-tinted box) + title + description + URL. Hover effect: slight left translate.
-
-**Priority list:**
-Numbered items with priority number (Plus Jakarta Sans, large, brand color), icon tile, title + category label, owner tag (System / Agency / Client).
-
-**Milestone cards:**
-Trophy/star emoji, keyword text, position badge in green. Subtle gold radial glow on hover.
-
-**Competitor comparison bars:**
-Horizontal bars showing DR comparison. Client bar in brand color, competitors in grey. Bars animate width from 0 to target on scroll entry.
-
-**Scroll animations:**
-All `.section` elements start at `opacity:0; transform:translateY(28px)` and transition to visible when entering viewport (IntersectionObserver, threshold 0.08). SVG line charts draw themselves via `stroke-dasharray/stroke-dashoffset` animation on scroll entry. Count-up animation on all `[data-count]` elements.
+- **Cover:** agency logo top-left. When `{{agency_logo}}` names a file, embed `clients/agencies/{{agency_logo}}` in the report as a base64 data URI, with the agency name as alt text and a height of no more than 46px. When it is `none`, the name as text is the only mark. Never an empty image box or a broken image. A small "Confidential" mark top-right beside the month. Client name, domain, business and location.
+- **Momentum gauge:** the only gauge in the report. Its needle has one fixed position per STEP 10 status, on a scale of 0 to 100 from the red end: ACT = 17, WATCH = 50, ON TRACK = 83. No number on it. Beside it, the Keywords, Traffic and Content delivery reasons. Never the Recommended action line: it is internal.
+- **Five cover figures**, each with its change and a small trend line: the client's main result, clicks from Google, impressions, clicks from Google's AI answers, visits from AI assistants. Fill a place without data from this list, in order: organic sessions, organic keywords, DR, average CTR.
+- **Numbers strip:** six tiles in Section 2, in `<div class="figs six">`: top 3 keywords, top 10 keywords, new linking websites this month, content pieces published, Google reviews, average ranking. Content pieces published = new pages and articles only. Improved pages stay in the work list and are not counted here.
+- **Highlight of the month:** one banner with the trophy in Section 2, only for a real result of this month and never when the status is ACT.
+- **Medals** for milestones in the first ten (gold 1 to 3, silver 4 and 5, bronze 6 to 10), **icons** for sections and jobs, **rings** for the AI shares, **stars** for the real average rating. All of them are drawings in `report-design.md`: no emoji, no picture files.
+- **Milestones, movers, competitor bars (client in the brand color), work items with category and address, priorities with category and owner (System, Agency or Client)** as before.
+- **KPI tracker:** the current month's row highlighted, and one growth chart above the table.
+- **Tables:** every table fits a printed portrait page and a phone 390 px wide without sideways scroll. No word, number or label breaks in the middle; a page address may wrap at a slash or a hyphen. Table text on a phone is never smaller than 12px. Text columns stay on the left, figures on the right. The client's own row is highlighted in every comparison. A table with more than four columns gets the class `hide` on the least important ones, so a phone shows at most four. That is allowed. The step chart is the one part that may slide sideways on a phone.
+- **Movement** comes from the stylesheet only and is switched off in print. The page is complete without it.
 
 ---
 
@@ -1148,32 +1170,48 @@ POST-BUILD VALIDATION — {{domain}} — {{report_month}}
 [ ] Agency logo: shown top-left on the cover and embedded in the file (a data URI, not a link); with `{{agency_logo}}` = `none`, the name alone. No empty image box, no broken image
 [ ] Sticky nav present and all section links work
 [ ] Numbers strip: 6 tiles, all values populated
+[ ] No percentage change on an earlier figure below 100
 [ ] Section count matches the STEP 12 list for this report mode: one section in the HTML for every `## SECTION` heading in r6-draft.md, in the same order (count them; there is no fixed number)
 [ ] All SVG charts render without text overlap (inspect each chart)
-[ ] Every SVG has direction:ltr style attribute
+[ ] Every chart uses the `chart` class, which keeps it left to right
+[ ] Step chart: last month plus every step equals this month
+[ ] AI Search: the two AI figures are never added together, and the text says that Google's AI clicks are already in the total
+[ ] Every field in Sections 2 to 16 that has data is on the page
 [ ] All data tables present — row counts match r6-draft.md
 [ ] KPI tracker: current month row highlighted
 [ ] Every table fits a printed portrait page (check the print preview): no column cut off, no always-empty column, no working note in any cell
-[ ] Every table fits a phone 390 px wide: no sideways scroll inside its card, no word, number or label broken in the middle, text at or above the phone minimum size (Data tables)
+[ ] Every table fits a phone 390 px wide (the step chart is the only part that may slide): no sideways scroll inside its card, no word, number or label broken in the middle, text at or above the phone minimum size (Data tables)
 [ ] Work completed: all items from work-log-final.md present
 [ ] Delta pills: green for positive, red for negative, grey for flat — no mismatches
+[ ] Every figure in the text, on the charts and in their aria-labels was compared with the data files by a script. Counts were counted in the data, not in a table
+[ ] Tables on a phone: at most four columns visible
+[ ] Every finished job has its page address, or says where the work was done
+[ ] One minus sign (−) everywhere, never a hyphen before a figure
 [ ] No {{provider_name}} branding anywhere
 [ ] R6c white-label string scan run on the saved file — printed SCAN PASSED
 [ ] Language: all narrative in {{report_language}} — no mixed-language sections
 [ ] Grammatical gender (if the report language has it): no feminine/masculine mixing
 [ ] Section 2 heading = {{label.exec_summary_heading}} from the {{report_language}} pack
-[ ] Scroll animations functional
-[ ] Count-up animations on KPI tiles functional
-[ ] One file: nothing is loaded from outside it except the web-font import, which has a system fallback
+[ ] No scripts: the file holds no `<script>` element, and the page is complete without movement
+[ ] One file: nothing is loaded from outside it
+[ ] No emoji. The trophy banner stands for a real result, with its figure and comparison, or it is left out
 [ ] Print to PDF from browser produces clean output
 ```
 
 If any check fails: fix before saving the final file.
 
+**Exception check (blocking, before the final file is saved).** Go through STEP 1 to STEP 13 and compare what you did with
+what the instructions say. Write one line for every step in the client's cycle log: `STEP n: as written`, or what was different. An
+instruction that was skipped, shortened, replaced, done in another order or done differently is an exception, layout
+included. Then show the operator every exception not approved yet, one line each: the instruction, what you did, why.
+Wait for a yes or no to each line. After a yes, record the exception in the cycle log at once. After a no, follow the
+instruction, then go on. Nothing to list: write "No unapproved exceptions" in the operator notification. With nobody to
+ask, point 7 of NO SILENT DEVIATION in `master-runner.md` applies. This check never replaces asking before a deviation.
+
 **Output filename:**
 - If `{{month_number}}` = 1: `{{domain}}-seo-kickoff-{{month_year}}.html`
 - If `{{month_number}}` > 1: `{{domain}}-seo-report-{{month_year}}.html`
-(Replace dots and spaces with hyphens, lowercase)
+(Lowercase. Keep the domain as it is, dots included: the scan in STEP 13.5 looks for exactly this name)
 
 **Save as:** `sop7-reports/{{month_year}}/{{domain}}-seo-[kickoff/report]-{{month_year}}.html`
 
@@ -1360,7 +1398,7 @@ Deliver this summary:
 - `learnings-log.md` — new entry appended
 - `execution-tracker.md` — milestone log, competitor snapshot, published content updated
 
-**DataForSEO spend (visibility):** every DataForSEO `api_request` response carries a `cost` field. Add up this SOP's calls (R1, AT test runs, VG re-pulls, historical SERPs when {{pkg.serp_history_enrichment}} = yes) and add the totals SOP-1 and SOP-2 recorded in their operator notifications this cycle. Do NOT present a partial figure as the run total — say which SOPs it covers; the DataForSEO dashboard is the source of truth for the account total. If the cycle spend exceeds the operator-set threshold (client-onboarding.md or system config), flag it.
+**DataForSEO spend (visibility):** follow DATAFORSEO SPEND VISIBILITY in `master-runner.md`: a reply can come without its `cost` field, and then the list price is used and the total is labelled as estimated. Note the dashboard balance before the first paid call. Add up this SOP's calls (R1, AT test runs, VG re-pulls, historical SERPs when {{pkg.serp_history_enrichment}} = yes) and add the totals SOP-1 and SOP-2 recorded in their operator notifications this cycle. Do NOT present a partial figure as the run total — say which SOPs it covers; the DataForSEO dashboard is the source of truth for the account total. If the cycle spend exceeds the operator-set threshold (client-onboarding.md or system config), flag it.
 
 **Next month:**
 SOP-3 and SOP-5 run at the start of next month.
@@ -1368,4 +1406,4 @@ SOP-7 starts again at end of next month — Month {{month_number + 1}}.
 
 ---
 
-*sop7-task.md — Ranktiva SEO Playbook — Base v1.0*
+*sop7-task.md — Ranktiva SEO Playbook — Base v1.1.0*

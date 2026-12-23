@@ -1,5 +1,5 @@
 # Sample outputs — Brightside Dental
-### Ranktiva SEO Playbook — Base v1.0
+### Ranktiva SEO Playbook — Base v1.1.0
 
 > **Illustrative sample — fictional data.** Brightside Dental (`brightsidedental.example`, Austin, TX) is a
 > made-up practice. Every number, competitor, URL and result in these samples is invented to show what
@@ -21,4 +21,4 @@ Where you approve in a real month:
 - **Gate 3:** you check the built drafts in chat (WordPress with Respira), or apply the change list yourself
   on any other website. Nothing goes live before this gate.
 
-*Illustrative sample — fictional data. samples/README.md — Ranktiva SEO Playbook — Base v1.0*
+*Illustrative sample — fictional data. samples/README.md — Ranktiva SEO Playbook — Base v1.1.0*

@@ -1,7 +1,7 @@
 # sop2-task.md
 ### Ranktiva SEO Playbook — Claude Task File
 ### SOP-2: Analytics & Search Console Data Collection
-### Version: Base v1.0
+### Version: Base v1.1.0
 
 > Run once per client per month as part of the end-of-month data collection cycle. On Month 1 and on
 > quarter-boundary months, master-runner runs it at the start of the cycle instead (Phase 1 Step 1.0).
@@ -127,7 +127,7 @@ Retrieve the following. Use last 90 days as the primary date range unless specif
 
 1. Traffic summary — total sessions, total users, new users, returning users
 2. Channel breakdown — sessions by default channel group:
-   Organic Search, Direct, Referral, Paid Search, Social, Email, Other
+   Organic Search, Direct, Referral, Paid Search, Social, Email, AI Assistant, Other
    Include % of total for each channel
 3. Organic search sessions — last 12 months, monthly breakdown
 4. Device category split — sessions by Mobile / Desktop / Tablet
@@ -285,6 +285,10 @@ Date range: last 90 days
 If empty list or error: treat as State C — create PENDING file, do not run main query.
 If `clients/{{domain}}/client-inputs/form-1.md` answers Q24a (what counts as a result), mark the matching key event as the
 primary one in the output; if no key event matches, say so in the file instead of picking one.
+If several actions count as a result (for example calls and forms), ask the operator which ones, and write one line at the
+top of the output: `MAIN RESULT: <event> + <event>, chosen by the operator on <date>`. Their sum is the main result, every
+month. If the choice changes later, recalculate the earlier months and tell the operator that older reports used another
+definition. A key event that is not in this line is listed in the operator notes and not counted.
 
 **Main query (State A only):**
 ```
@@ -794,7 +798,7 @@ Return in this exact markdown format. Data only — no commentary.
 
 **Purpose:** Captures the client's visibility in AI answers — how often the client's domain is mentioned/cited in Google's AI Overviews, the AI-search-volume behind those mentions, and which competitor/source domains are cited alongside. This is the AI-visibility signal SOP-7 reports.
 
-**Why DataForSEO, not GSC:** Google Search Console *does* publish a Generative AI performance report, but it is not exposed through our GSC data connection — so AI-visibility is collected here from DataForSEO LLM Mentions (Google AI Overview surface), not from GSC. This is a connector-reach limit, not an absence of the GSC report.
+**Two sources, two questions:** DataForSEO (CALL 1 and CALL 2) shows how often AI Overviews mention or cite the client and who else is cited. Search Console (CALL 3) shows Google's own count of clicks and impressions the client got from AI answers, from 18 May 2026. Report them side by side and never mix or add them.
 
 **Market scope (read carefully):** LLM Mentions `platform=google` (AI Overview) is in-market for this client's country/language and is the ONLY LLM-Mentions surface run for local-market clients (any market other than US/English — see `{{lang.ai_platforms}}`). LLM Mentions `platform=chat_gpt` is **US/English only** (DataForSEO limitation, verified 2026-09-21) and is therefore OFF for local-market clients — never run it for a client whose market is not US/English; if ever run for a US/English-targeting client, hard-label it "US/English only — not the local market." It does not appear in local-market client reports.
 
@@ -819,6 +823,13 @@ Record:
 - AIO-triggering count = items whose keyword_data.serp_info.serp_item_types contains "ai_overview". If total_count > items_count, label it "of top {{items_count}} ranking terms by volume (total: {{total_count}})" — never present it as the full-domain figure.
 - Cross-reference organic SERP position for those terms.
 Thin site returns nothing → PENDING/NO DATA — do not fabricate AIO presence.
+```
+
+**CALL 3: Google's own AI figures (Search Console):**
+```
+Use the GSC source in `connectors.md` (recipe W12-GENAI; property {{gsc_site_url}}).
+Record clicks and impressions from Google's AI answers by month since 18 May 2026, and by page for the last 90 days.
+Empty or error → NO DATA with the reason, never 0. If W5 found no Search Console data, skip this call and write NO DATA.
 ```
 
 **Output rules:** report each surface separately (AIO mentions; AIO citation presence) — NO single composite AI-visibility score. mentions and ai_search_volume are AI-answer visibility, NOT website traffic — label them so; citations/impressions ≠ clicks. Every value traces to a returned field this run; missing → PENDING with reason. **Cost:** CALL 1 and CALL 2 each return a per-call `cost` field — record both below; their sum is this step's AI-visibility spend.
@@ -849,6 +860,13 @@ Source: DataForSEO LLM Mentions (Google AI Overview surface) + Labs AI-Overview 
 | Status | Value |
 |---|---|
 | Run? | NO. W12 covers Google AI Overview only (CALL 1 and CALL 2) and makes no ChatGPT call for any client, whatever the market. ChatGPT is reported only through the tracked AI questions in SOP-7 (STEP 7.4), when the package includes them |
+
+### Google's AI answers (Search Console: AI Overviews and AI Mode together)
+| Month | Clicks | Impressions |
+|---|---|---|
+
+| Page (last 90 days) | Clicks | Impressions |
+|---|---|---|
 
 ### DataForSEO Cost (this step)
 | Call | Cost |
@@ -965,4 +983,4 @@ Deliver this summary:
 
 ---
 
-*sop2-task.md — Ranktiva SEO Playbook — Base v1.0*
+*sop2-task.md — Ranktiva SEO Playbook — Base v1.1.0*

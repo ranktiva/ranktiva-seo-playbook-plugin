@@ -9,7 +9,7 @@
 > - **Local revision** = how many changes you (or your intel reviews) have made on top of that base. It only goes up.
 > - Each changed file's own header shows the same idea for that file, e.g. `Base v1.0 · local r3`.
 
-- **Base version:** v1.0.1
+- **Base version:** v1.1.0
 - **Local revision:** r0
 - **Last change:** none yet
 

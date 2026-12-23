@@ -1,7 +1,7 @@
 # sop4-task.md
 ### Ranktiva SEO Playbook — Claude Task File
 ### SOP-4: SEO Strategy Generation
-### Version: Base v1.0
+### Version: Base v1.1.0
 
 > Runs after SOP-3 S5B is complete and "SOP-4 Cleared" is confirmed.
 > No live data calls — reads from sop1-dfso/, sop2-analytics/, sop3-onpage/, client-onboarding.md, and the agency file only.
@@ -243,7 +243,7 @@ note the data gap and use industry benchmarks for this business type instead.
 Write a Current State Assessment covering:
 
 1. Authority snapshot
-   Domain Rank (DR), Estimated Traffic Value (ETV), total referring domains,
+   Domain Rank (DR), Estimated organic traffic (ETV), total referring domains,
    total backlinks. Interpret what these numbers mean for a site of this type and age.
 
 2. Organic traffic snapshot
@@ -1598,9 +1598,9 @@ Read `clients/{{domain}}/sop4-strategy/p11-kpis-tracking.md` and `clients/{{doma
 # Edited in place monthly — not versioned.
 # Updated by SOP-7 R5 every month.
 
-| Month | DR | ETV | Organic Traffic | Keywords Top3 | Keywords Top10 | Keywords Top20 | Ref Domains | Backlinks | Pages Indexed | GSC Clicks | GSC Impressions | CWV | Leads | Package |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Baseline ({{snapshot_date}}) | [from BASELINE-SNAPSHOT] | | | | | | | | | | | — | — | {{package}} |
+| Month | DR | ETV | Organic Traffic | Keywords Top3 | Keywords Top10 | Keywords Top20 | Ref Domains | Backlinks | Pages Indexed | GSC Clicks | GSC Impressions | CWV | Leads | AI Clicks | AI Visits | Package |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Baseline ({{snapshot_date}}) | [from BASELINE-SNAPSHOT] | | | | | | | | | | | — | — | — | — | {{package}} |
 
 ## KPI Targets
 | Metric | Baseline | 90 days | 6 months | 12 months |
@@ -1754,4 +1754,4 @@ Deliver this summary:
 
 ---
 
-*sop4-task.md — Ranktiva SEO Playbook — Base v1.0*
+*sop4-task.md — Ranktiva SEO Playbook — Base v1.1.0*

@@ -1,7 +1,7 @@
 # sop6-task.md
 ### Ranktiva SEO Playbook — Claude Task File
 ### SOP-6: Execution — automated on WordPress (Respira), or a change list for any website
-### Version: Base v1.0
+### Version: Base v1.1.0
 
 > Runs after Gate 2 is cleared and approved files are in `sop5-content/approved/`.
 > Default mode: nothing is ever written to a live published original. **Every change to a published page (body, internal links, page title, SEO title, SEO description) is made on a Respira copy**; brand-new pages and posts are built as **drafts on the live install** — no staged clone, no site copy, no migration. Claude returns the previews in chat; the operator reviews and approves at E7. At E8 each copy goes live by **approval** (E1c): the operator opens an approval link on any device, or writes "approve" in chat naming the pages and Claude runs the approval. Approval keeps the original's post ID and URL. Brand-new pages and posts are published in place (same ID and slug). Every change is snapshot-backed and reversible via per-snapshot restore.
@@ -1320,7 +1320,7 @@ No Respira MCP needed for this step.
 
 STEP 0 — Read open-items.md
 Read clients/{{domain}}/sop6-execution/{{month_year}}/open-items.md.
-If the file contains any entries:
+If the file contains any entries other than `DEFERRED to <month>` lines approved by the operator:
   - This run is INCOMPLETE pending operator resolution of those items.
   - List all OPEN items in the operator notification under a separate ⚠ OPEN ITEMS section.
   - State explicitly: "The execution-tracker cannot be finalized until all OPEN items
@@ -1507,4 +1507,4 @@ Input: `clients/{{domain}}/sop6-execution/{{month_year}}/work-log-{{month_year}}
 
 ---
 
-*sop6-task.md — Ranktiva SEO Playbook — Base v1.0*
+*sop6-task.md — Ranktiva SEO Playbook — Base v1.1.0*

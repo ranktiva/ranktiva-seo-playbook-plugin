@@ -1,6 +1,6 @@
 # connectors.md — Google Data Sources
 
-> Ranktiva SEO Playbook — Base v1.0
+> Ranktiva SEO Playbook — Base v1.1.0
 > Read by: master-runner, onboarding-task, SOP-2, SOP-7, pulse-check-task.
 > The SOPs never name a data tool. They name a **source** (GA4, GSC, GBP) and a **recipe ID** (e.g. `W1`). This file says which connection provides each source; the adapter file says exactly how to pull each recipe.
 
@@ -50,8 +50,9 @@ Each recipe below is defined field-by-field in the adapter file.
 | `W9` | SOP-2 | GBP | Impressions by surface, actions, trends |
 | `W10` | SOP-2 | GBP | Search keywords |
 | `W11` | SOP-2 | GBP | Reviews and ratings |
-| `R2` | SOP-7 | GA4 | Monthly organic traffic + channels |
-| `R3` | SOP-7 | GSC | Monthly performance, top queries, top pages |
+| `W12-GENAI` | SOP-2 W12 | GSC | Clicks and impressions in Google's AI answers |
+| `R2` | SOP-7 | GA4 | Monthly organic traffic + channels, the client's result, AI assistant visits |
+| `R3` | SOP-7 | GSC | Monthly performance, queries, pages, Google's AI answers |
 | `R4` | SOP-7 | GBP | Monthly actions, search keywords, reviews |
 | `VG` | SOP-7 | GA4 / GSC / GBP | Independent headline re-pulls |
 | `PULSE-C2` | pulse-check | GA4 | Organic sessions, last 7 days vs prior 7 days |
@@ -74,4 +75,4 @@ Adding an adapter (e.g. a future direct-Google or Ranktiva Connect adapter) mean
 
 ---
 
-*connectors.md — Ranktiva SEO Playbook — Base v1.0*
+*connectors.md — Ranktiva SEO Playbook — Base v1.1.0*
